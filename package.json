@@ -1,0 +1,16 @@
+{
+  "name": "bakemargin",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "BakeMargin — modern costing tools and offline spreadsheets for home bakers.",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.2.1",
+    "astro": "^5.1.0"
+  }
+}

@@ -1,0 +1,84 @@
+---
+import siteConfig from '../config/site.config.json';
+import { withBase } from '../lib/site';
+
+const year = new Date().getFullYear();
+const homeHref = withBase('/');
+const tools = [
+  { href: withBase('/tools/cake-cost-calculator/'), label: 'Cake Cost Calculator' },
+  { href: withBase('/tools/recipe-scaler/'), label: 'Pan & Recipe Scaler' },
+  { href: withBase('/tools/wedding-cake-servings-quote/'), label: 'Wedding Cake Quote' },
+  { href: withBase('/tools/delivery-packaging-cost/'), label: 'Delivery & Packaging Cost' },
+];
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href={homeHref} aria-label={`${siteConfig.brandName} home`}>
+          <img
+            class="brand-logo"
+            src={withBase('/images/bakemargin-logo.png')}
+            alt=""
+            width="40"
+            height="40"
+          />
+          <span class="brand-word">Bake<span>Margin</span></span>
+        </a>
+        <p>
+          Calm, practical costing tools for home bakers who are tired of guessing
+          what to charge. Price every cake with real numbers — and keep the profit
+          you earned.
+        </p>
+        <div class="footer-badges">
+          <span>Offline-first</span>
+          <span>No subscription</span>
+          <span>Made for home kitchens</span>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h3>Free tools</h3>
+        <ul>
+          {tools.map((tool) => (
+            <li><a href={tool.href}>{tool.label}</a></li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Learn &amp; upgrade</h3>
+        <ul>
+          <li><a href={withBase('/guides/')}>All baking guides</a></li>
+          <li>
+            <a href={withBase('/guides/custom-cake-pricing-formula-home-bakers/')}>
+              Custom cake pricing formula
+            </a>
+          </li>
+          <li>
+            <a href={withBase('/guides/cake-pan-conversion-and-batter-scaling-guide/')}>
+              Pan conversion &amp; batter scaling
+            </a>
+          </li>
+          <li><a href={withBase('/pro-kit/')}>BakeMargin Pro Cost &amp; Quote Kit</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Policies &amp; support</h3>
+        <ul>
+          <li><a href={withBase('/privacy/')}>Privacy Policy</a></li>
+          <li><a href={withBase('/refund-policy/')}>Refund Policy</a></li>
+          <li><a href={withBase('/terms/')}>Terms of Service</a></li>
+          <li><a href={`mailto:${siteConfig.supportEmail}`}>{siteConfig.supportEmail}</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© {year} BakeMargin. Built for home bakers who deserve to be paid properly.</p>
+      <p>Prices in USD · Digital products delivered instantly after checkout.</p>
+    </div>
+  </div>
+</footer>

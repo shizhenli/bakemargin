@@ -1,0 +1,337 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import DeliveryPackagingCalculator from '../../components/DeliveryPackagingCalculator.astro';
+import ProKitCTA from '../../components/ProKitCTA.astro';
+import { absoluteUrl, withBase } from '../../lib/site';
+
+const pageUrl = absoluteUrl('/tools/delivery-packaging-cost/');
+
+const faqs = [
+  {
+    q: 'Should I charge delivery per mile or as a flat fee?',
+    a: 'Calculate the real cost with round-trip mileage, travel time and handling first. You can then convert that number into simple delivery zones or a flat local fee. A flat fee is easier for clients to read, but only works if your average order still covers the true cost.',
+  },
+  {
+    q: 'What mileage rate should a home baker use?',
+    a: 'Pick a rate that covers more than fuel: insurance, maintenance, tires, depreciation and cleaning all count. Many home bakers start with a rate similar to the current IRS business mileage rate and adjust from there. The example on this page uses $0.67 per mile, so replace it with your own number.',
+  },
+  {
+    q: 'Should I charge a delivery fee for client pickup?',
+    a: 'No. Pickup removes the round-trip mileage and travel labor, but packaging still costs money. Keep the cake box, board, anti-slip pad and topper in the price, and remove only the driving and delivery-time portion.',
+  },
+  {
+    q: 'What is a fragile-tier surcharge?',
+    a: 'Tall or multi-tier cakes need more careful packing, more setup time and carry more risk of damage in transit. A per-tier handling fee is a simple way to account for that extra care. The example charges $5 per fragile tier; adjust it to match your own orders.',
+  },
+  {
+    q: 'How do I handle tolls, parking and venue setup time?',
+    a: 'Tolls and parking are easiest as a pass-through line with the receipt or a clearly stated estimate. Setup time should be in travel labor. If a venue requires a specific arrival window, security check or loading dock, add that time before you confirm the quote.',
+  },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'BakeMargin Delivery & Packaging Cost Calculator',
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: 'Web browser',
+    url: pageUrl,
+    description:
+      'Free delivery and packaging cost calculator for home bakers. Add round-trip mileage, travel labor, cake boxes, anti-slip pads, ice packs, toppers, fragile-tier handling and a risk buffer.',
+    isAccessibleForFree: true,
+    offers: {
+      '@type': 'Offer',
+      price: '0',
+      priceCurrency: 'USD',
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((faq) => ({
+      '@type': 'Question',
+      name: faq.q,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: faq.a,
+      },
+    })),
+  },
+];
+---
+
+<BaseLayout
+  title="Delivery & Packaging Cost Calculator for Home Bakers | BakeMargin"
+  description="Free delivery and packaging cost calculator. Add round-trip mileage, travel labor, cake boxes, pads, ice packs, toppers and fragile-tier handling to set a fair add-on fee."
+  jsonLd={jsonLd}
+>
+  <section class="page-hero">
+    <div class="container">
+      <div class="page-hero__inner">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href={withBase('/')}>Home</a>
+          <span class="breadcrumb__sep" aria-hidden="true">/</span>
+          <a href={withBase('/#free-tools')}>Free tools</a>
+          <span class="breadcrumb__sep" aria-hidden="true">/</span>
+          <span aria-current="page">Delivery &amp; Packaging Cost</span>
+        </nav>
+        <span class="eyebrow">Free baker tool</span>
+        <h1>Delivery &amp; Packaging Cost Calculator</h1>
+        <p>
+          Turn round-trip mileage, travel time, cake boxes, anti-slip pads, ice
+          packs, toppers and fragile-tier handling into one fair delivery and
+          packaging add-on.
+        </p>
+        <div class="page-hero__meta">
+          <span class="meta-pill">Round-trip math</span>
+          <span class="meta-pill">Packaging itemized</span>
+          <span class="meta-pill meta-pill--warm">Fragile-tier buffer</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight tool-section">
+    <div class="container">
+      <DeliveryPackagingCalculator upgradeCtaId="tool_delivery_upgrade" />
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="container--narrow">
+      <div class="prose prose--wide">
+        <h2>Delivery is a cost center, not a favor</h2>
+        <p>
+          A delivered cake can take two hours between packing, driving, waiting at
+          the venue and driving home. Add fuel, insurance, a sturdy box and the
+          risk of a hairline crack in a two-tier cake, and “I’ll just drop it off”
+          can quietly remove a big piece of your profit. On a $200 order, absorbing
+          a $50 delivery cost cuts 25% of the revenue before you pay for anything
+          else.
+        </p>
+        <p>
+          Pricing delivery and packaging as a visible add-on does two useful
+          things: it protects your margin, and it gives the client a clear choice
+          between pickup and delivery without making your cake price look random.
+        </p>
+
+        <h2>The delivery and packaging formula</h2>
+        <div class="formula-grid">
+          <div class="formula-box">
+            <span class="formula-box__label">1 · Round-trip mileage</span>
+            <code>Round-trip miles × Mileage rate</code>
+            <p>Count the drive to the venue and the drive home, not just the outbound trip.</p>
+          </div>
+          <div class="formula-box">
+            <span class="formula-box__label">2 · Travel labor</span>
+            <code>Travel hours × Your hourly rate</code>
+            <p>Include packing the car, loading, driving, waiting, setup and the return trip.</p>
+          </div>
+          <div class="formula-box">
+            <span class="formula-box__label">3 · Packaging bundle</span>
+            <code>Cake box + Anti-slip pad + Ice pack + Topper</code>
+            <p>Every item that leaves your kitchen with the cake is a real cost.</p>
+          </div>
+          <div class="formula-box">
+            <span class="formula-box__label">4 · Fragile handling &amp; buffer</span>
+            <code>(Fragile tiers × Per-tier fee) + Risk buffer %</code>
+            <p>The buffer covers minor traffic, temperature and handling surprises.</p>
+          </div>
+        </div>
+
+        <h2>Worked example: 20-mile round trip with a two-tier cake</h2>
+        <p>
+          The default numbers in the calculator describe a local delivery for a
+          two-tier celebration cake: 20 miles round trip, 45 minutes of travel
+          time, a full packaging bundle and a 10% risk buffer.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Line</th>
+                <th scope="col">Calculation</th>
+                <th scope="col">Amount</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Mileage</td>
+                <td>20 mi × $0.67</td>
+                <td>$13.40</td>
+              </tr>
+              <tr>
+                <td>Travel labor</td>
+                <td>0.75 hr × $20</td>
+                <td>$15.00</td>
+              </tr>
+              <tr>
+                <td>Packaging bundle</td>
+                <td>$3.20 box + $0.80 pad + $0.90 ice pack + $2.20 topper</td>
+                <td>$7.10</td>
+              </tr>
+              <tr>
+                <td>Fragile tier handling</td>
+                <td>2 tiers × $5</td>
+                <td>$10.00</td>
+              </tr>
+              <tr>
+                <td>Base cost</td>
+                <td>All lines above</td>
+                <td>$45.50</td>
+              </tr>
+              <tr>
+                <td>Risk &amp; handling buffer</td>
+                <td>10% of $45.50</td>
+                <td>$4.55</td>
+              </tr>
+              <tr>
+                <td>Recommended add-on</td>
+                <td>Base cost + buffer</td>
+                <td>$50.05</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>What belongs in the packaging fee</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Item</th>
+                <th scope="col">Example cost</th>
+                <th scope="col">Why it matters</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Cake box &amp; board</td>
+                <td>$3.20</td>
+                <td>The box protects the cake and the board gives you a safe way to lift and deliver it.</td>
+              </tr>
+              <tr>
+                <td>Anti-slip pad</td>
+                <td>$0.80</td>
+                <td>Stops the board sliding on the car seat or floor during turns and braking.</td>
+              </tr>
+              <tr>
+                <td>Ice pack / gel pack</td>
+                <td>$0.90</td>
+                <td>Useful for buttercream, cream cheese frosting and warm-weather drives.</td>
+              </tr>
+              <tr>
+                <td>Topper or plaque</td>
+                <td>$2.20</td>
+                <td>Often forgotten in the cake price even though it is a real, client-specific purchase.</td>
+              </tr>
+              <tr>
+                <td>Fragile tier handling</td>
+                <td>$5.00 per tier</td>
+                <td>Covers extra packing time, support and risk for tall or multi-tier cakes.</td>
+              </tr>
+              <tr>
+                <td>Risk buffer</td>
+                <td>10% of base</td>
+                <td>A small cushion for traffic, temperature and the occasional replacement topper.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Should delivery be separate or built into the cake price?</h2>
+        <p>
+          For most home bakers, a separate delivery and packaging line is clearer.
+          The client sees exactly what pickup would save, and you can see whether
+          the delivery part of the order is profitable. Building delivery into a
+          single “all-in” price can work for a local flat-rate offer, but only if
+          you know your average distance and time and review the numbers often.
+        </p>
+        <ul>
+          <li>
+            <strong>Charge separately</strong> when the venue is far away, the
+            drive time varies, or the delivery includes setup and waiting.
+          </li>
+          <li>
+            <strong>Keep packaging in the cake price</strong> for local pickup
+            orders, because the box, pad and topper still leave your kitchen.
+          </li>
+          <li>
+            <strong>Offer pickup as an option</strong> so the client can choose
+            the lower price. It also gives you a graceful way to decline an
+            unprofitable delivery route.
+          </li>
+          <li>
+            <strong>Add tolls, parking and venue fees separately</strong> when
+            they are known. Guessing them inside a mileage rate usually leaves
+            you short.
+          </li>
+        </ul>
+
+        <h2>How to explain the fee to clients</h2>
+        <div class="callout">
+          <span class="callout__title">Client-friendly wording</span>
+          <p>
+            “Delivery and setup for your cake is <strong>$50.05</strong>. That
+            covers the 20-mile round trip, travel time, insulated packaging with
+            an anti-slip pad and topper, and careful handling for two fragile
+            tiers. If you choose pickup, the mileage and travel-time portion comes
+            off and the packaging portion stays.”
+          </p>
+        </div>
+        <p>
+          When a quote includes a breakdown like this, most clients understand
+          the fee quickly. It also makes the value of your time visible without
+          apologizing for charging it.
+        </p>
+
+        <h2>Common delivery pricing mistakes</h2>
+        <p>
+          Counting mileage one way is the classic error — you still have to drive
+          home. Forgetting setup time is another: a 10-minute drive can turn into
+          a 45-minute venue visit. Absorbing packaging because it feels “too small
+          to charge for” adds up across every order, and skipping the fragile-tier
+          fee leaves your most complex cakes subsidizing your simplest ones.
+        </p>
+        <p>
+          The delivery add-on is only one part of a profitable order. Check the
+          cake itself with the free
+          <a href={withBase('/tools/cake-cost-calculator/')}>cake cost calculator</a>,
+          and build the full quote with the
+          <a href={withBase('/tools/wedding-cake-servings-quote/')}>tiered cake quote tool</a>.
+          For the complete system, the
+          <a href={withBase('/pro-kit/')}>BakeMargin Pro Cost &amp; Quote Kit</a>
+          keeps delivery add-ons, quotes and monthly profit in one place.
+        </p>
+
+        <div class="faq-card">
+          <div class="faq-card__head">
+            <span class="eyebrow">Delivery pricing FAQ</span>
+            <h2>Frequently asked questions</h2>
+          </div>
+          <div class="faq-list">
+            {faqs.map((faq, index) => (
+              <details class="faq-item" open={index === 0 ? true : undefined}>
+                <summary>
+                  <span>{faq.q}</span>
+                  <span class="faq-plus" aria-hidden="true"></span>
+                </summary>
+                <div class="faq-answer">
+                  <p>{faq.a}</p>
+                </div>
+              </details>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <ProKitCTA
+    ctaId="tool_delivery_pro_kit"
+    eyebrow="Make every add-on visible"
+    title="Stop letting delivery and packaging disappear into your margin."
+    description="The BakeMargin Pro Cost & Quote Kit keeps cake costs, delivery add-ons, client quotes and your monthly margin log together in one offline workbook."
+  />
+</BaseLayout>

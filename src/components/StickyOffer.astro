@@ -1,0 +1,79 @@
+---
+import siteConfig from '../config/site.config.json';
+import { withBase } from '../lib/site';
+
+const checkoutHref = withBase(siteConfig.checkoutUrl);
+---
+
+<div
+  class="sticky-offer"
+  id="sticky-offer"
+  role="complementary"
+  aria-label="BakeMargin Pro Kit offer"
+>
+  <div class="sticky-offer__text">
+    <span class="sticky-offer__eyebrow">BakeMargin Pro Kit · ${siteConfig.productPriceUsd} once</span>
+    <strong>Stop rebuilding spreadsheets. Price your next bake in minutes.</strong>
+  </div>
+  <div class="sticky-offer__actions">
+    <a
+      class="btn btn--light btn--sm"
+      href={checkoutHref}
+      data-track-cta="sticky_offer_cta"
+    >
+      Get the Kit
+    </a>
+    <button
+      class="sticky-offer__close"
+      id="sticky-offer-close"
+      type="button"
+      aria-label="Dismiss offer"
+      data-dismiss-offer
+    >
+      ×
+    </button>
+  </div>
+</div>
+
+<script is:inline>
+  (function () {
+    var bar = document.getElementById('sticky-offer');
+    var closeButton = document.getElementById('sticky-offer-close');
+    if (!bar) return;
+
+    var storageKey = 'bakemargin_offer_dismissed';
+
+    function wasDismissed() {
+      try {
+        return window.sessionStorage.getItem(storageKey) === '1';
+      } catch (error) {
+        return false;
+      }
+    }
+
+    function rememberDismissal() {
+      try {
+        window.sessionStorage.setItem(storageKey, '1');
+      } catch (error) {
+        /* Private browsing modes may block storage; hiding still works. */
+      }
+    }
+
+    if (wasDismissed()) {
+      bar.classList.add('is-hidden');
+      return;
+    }
+
+    window.setTimeout(function () {
+      bar.classList.add('is-visible');
+    }, 1200);
+
+    if (closeButton) {
+      closeButton.addEventListener('click', function () {
+        bar.classList.remove('is-visible');
+        bar.classList.add('is-hidden');
+        rememberDismissal();
+      });
+    }
+  })();
+</script>

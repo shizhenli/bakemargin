@@ -1,0 +1,372 @@
+---
+import { withBase } from '../lib/site';
+
+const tabs = [
+  { key: 'ingredients', label: 'Ingredient Library' },
+  { key: 'scaler', label: 'Recipe Scaler' },
+  { key: 'quote', label: 'Client Quote Sheet' },
+  { key: 'margin', label: 'Monthly Margin Log' },
+];
+
+const ingredients = [
+  ['Cake flour', '1,000 g', '$8.50', '$0.0085', 'Sponges & layers'],
+  ['Unsalted butter', '1,000 g', '$12.00', '$0.0120', 'Buttercream'],
+  ['Cream cheese', '1,000 g', '$9.00', '$0.0090', 'Frosting'],
+  ['Heavy cream', '1,000 g', '$8.00', '$0.0080', 'Ganache & whip'],
+  ['Cane sugar', '1,000 g', '$3.20', '$0.0032', 'Cakes & meringue'],
+  ['Dark chocolate', '1,000 g', '$9.50', '$0.0095', 'Ganache'],
+  ['Eggs', '600 g', '$6.50', '$0.0108', 'Structure'],
+  ['Fresh berries', '500 g', '$7.50', '$0.0150', 'Finish'],
+];
+
+const scaledRows = [
+  ['Cake flour', '360 g', '562.5 g', '× 1.5625'],
+  ['Cane sugar', '300 g', '468.8 g', '× 1.5625'],
+  ['Unsalted butter', '280 g', '437.5 g', '× 1.5625'],
+  ['Eggs', '280 g', '437.5 g', '× 1.5625'],
+  ['Whole milk', '240 g', '375.0 g', '× 1.5625'],
+];
+---
+
+<div class="workbook-card" data-workbook>
+  <div class="workbook-layout">
+    <div class="workbook-main">
+      <div class="wb-tabs" role="tablist" aria-label="BakeMargin Pro Kit workbook preview">
+        {tabs.map((tab, index) => (
+          <button
+            class="wb-tab"
+            id={`wb-tab-${tab.key}`}
+            type="button"
+            role="tab"
+            aria-selected={index === 0 ? 'true' : 'false'}
+            aria-controls={`wb-panel-${tab.key}`}
+            tabindex={index === 0 ? 0 : -1}
+            data-wb-tab={tab.key}
+          >
+            {tab.label}
+          </button>
+        ))}
+      </div>
+
+      <div class="wb-panels">
+        <div
+          class="wb-panel"
+          id="wb-panel-ingredients"
+          role="tabpanel"
+          aria-labelledby="wb-tab-ingredients"
+          data-wb-panel="ingredients"
+        >
+          <div class="sheet">
+            <div class="sheet-top">
+              <span class="sheet-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="sheet-title">Ingredient_Library.xlsx · Cost per gram</span>
+            </div>
+            <div class="sheet-scroll">
+              <table class="sheet-table">
+                <caption class="sr-only">Ingredient Library worksheet preview</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Ingredient</th>
+                    <th scope="col">Pack size</th>
+                    <th scope="col" class="num">Pack cost</th>
+                    <th scope="col" class="num">Cost / g</th>
+                    <th scope="col">Best for</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {ingredients.map((row) => (
+                    <tr>
+                      <td>{row[0]}</td>
+                      <td>{row[1]}</td>
+                      <td class="num">{row[2]}</td>
+                      <td class="num">{row[3]}</td>
+                      <td>{row[4]}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <div class="sheet-footer">
+              <span>Cost per gram updates when a pack price or size changes.</span>
+              <span class="sheet-pill">60+ editable rows</span>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="wb-panel"
+          id="wb-panel-scaler"
+          role="tabpanel"
+          aria-labelledby="wb-tab-scaler"
+          data-wb-panel="scaler"
+          hidden
+        >
+          <div class="sheet">
+            <div class="sheet-top">
+              <span class="sheet-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="sheet-title">Recipe_Scaler.xlsx · 8&quot; round × 3 → 10&quot; round × 3</span>
+            </div>
+            <div class="sheet-scroll">
+              <table class="sheet-table">
+                <caption class="sr-only">Recipe Scaler worksheet preview</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Ingredient</th>
+                    <th scope="col" class="num">Original</th>
+                    <th scope="col" class="num">Scaled</th>
+                    <th scope="col">Pan factor</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {scaledRows.map((row) => (
+                    <tr>
+                      <td>{row[0]}</td>
+                      <td class="num">{row[1]}</td>
+                      <td class="num">{row[2]}</td>
+                      <td>{row[3]}</td>
+                    </tr>
+                  ))}
+                  <tr class="highlight">
+                    <td>Total batter</td>
+                    <td class="num">1,460 g</td>
+                    <td class="num">2,281.3 g</td>
+                    <td>1.56×</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="sheet-footer">
+              <span>Bake at 350°F (175°C); start checking 5 minutes early.</span>
+              <span class="sheet-pill">Auto-factor</span>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="wb-panel"
+          id="wb-panel-quote"
+          role="tabpanel"
+          aria-labelledby="wb-tab-quote"
+          data-wb-panel="quote"
+          hidden
+        >
+          <div class="sheet">
+            <div class="sheet-top">
+              <span class="sheet-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="sheet-title">Client_Quote_Sheet.xlsx · Order #BM-1042</span>
+            </div>
+            <div class="sheet-scroll">
+              <table class="sheet-table">
+                <caption class="sr-only">Client Quote Sheet worksheet preview</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Line item</th>
+                    <th scope="col" class="num">Qty</th>
+                    <th scope="col" class="num">Unit</th>
+                    <th scope="col" class="num">Amount</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>8&quot; 3-layer custom cake</td>
+                    <td class="num">1</td>
+                    <td class="num">$208.74</td>
+                    <td class="num">$208.74</td>
+                  </tr>
+                  <tr>
+                    <td>Delivery &amp; setup</td>
+                    <td class="num">1</td>
+                    <td class="num">$38.00</td>
+                    <td class="num">$38.00</td>
+                  </tr>
+                  <tr>
+                    <td>Edible image topper</td>
+                    <td class="num">1</td>
+                    <td class="num">$12.00</td>
+                    <td class="num">$12.00</td>
+                  </tr>
+                  <tr class="highlight">
+                    <td>Total quote</td>
+                    <td class="num">—</td>
+                    <td class="num">—</td>
+                    <td class="num">$258.74</td>
+                  </tr>
+                  <tr>
+                    <td>Deposit due to book</td>
+                    <td class="num">50%</td>
+                    <td class="num">—</td>
+                    <td class="num positive">$129.37</td>
+                  </tr>
+                  <tr>
+                    <td>Balance at delivery</td>
+                    <td class="num">50%</td>
+                    <td class="num">—</td>
+                    <td class="num">$129.37</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="sheet-footer">
+              <span>Quote valid 14 days · Deposit confirms the date.</span>
+              <span class="sheet-pill">Deposit tracked</span>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="wb-panel"
+          id="wb-panel-margin"
+          role="tabpanel"
+          aria-labelledby="wb-tab-margin"
+          data-wb-panel="margin"
+          hidden
+        >
+          <div class="sheet">
+            <div class="sheet-top">
+              <span class="sheet-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="sheet-title">Monthly_Margin_Log.xlsx · Q4 snapshot</span>
+            </div>
+            <div class="sheet-scroll">
+              <table class="sheet-table">
+                <caption class="sr-only">Monthly Margin Log worksheet preview</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Month</th>
+                    <th scope="col" class="num">Orders</th>
+                    <th scope="col" class="num">Revenue</th>
+                    <th scope="col" class="num">Costs</th>
+                    <th scope="col" class="num">Net profit</th>
+                    <th scope="col" class="num">Margin</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>October</td>
+                    <td class="num">6</td>
+                    <td class="num">$1,240</td>
+                    <td class="num">$612</td>
+                    <td class="num">$628</td>
+                    <td class="num">50.6%</td>
+                  </tr>
+                  <tr>
+                    <td>November</td>
+                    <td class="num">8</td>
+                    <td class="num">$1,860</td>
+                    <td class="num">$842</td>
+                    <td class="num">$1,018</td>
+                    <td class="num">54.7%</td>
+                  </tr>
+                  <tr>
+                    <td>December</td>
+                    <td class="num">11</td>
+                    <td class="num">$2,540</td>
+                    <td class="num">$1,195</td>
+                    <td class="num">$1,345</td>
+                    <td class="num">52.9%</td>
+                  </tr>
+                  <tr class="highlight">
+                    <td>Q4 total</td>
+                    <td class="num">25</td>
+                    <td class="num">$5,640</td>
+                    <td class="num">$2,649</td>
+                    <td class="num positive">$2,991</td>
+                    <td class="num positive">53.0%</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="sheet-footer">
+              <span>Profit is shown after ingredients, packaging, labor and overhead.</span>
+              <span class="sheet-pill">53.0% Q4 margin</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="workbook-side">
+      <span class="eyebrow">Pro Kit preview</span>
+      <h3>A calm command center for every order.</h3>
+      <p>
+        No blank tabs. No mystery formulas. Open the workbook, choose a recipe,
+        check your real cost and turn it into a confident client quote.
+      </p>
+      <div class="wb-image">
+        <img
+          src={withBase('/images/bakemargin-kit-preview.png')}
+          alt="Illustrated preview of the BakeMargin Pro Cost and Quote Kit worksheets with a cost breakdown chart"
+          width="720"
+          height="540"
+          loading="lazy"
+        />
+      </div>
+      <div class="wb-stat-row">
+        <div class="wb-stat">
+          <strong>4</strong>
+          <span>linked worksheets in one .xlsx file</span>
+        </div>
+        <div class="wb-stat">
+          <strong>0</strong>
+          <span>monthly fees or subscriptions</span>
+        </div>
+      </div>
+      <p class="wb-caption">
+        Also included: CSV ingredient starter, client quote template and a
+        one-page PDF quick-start card for offline use.
+      </p>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    var root = document.querySelector('[data-workbook]');
+    if (!root) return;
+
+    var tabs = Array.prototype.slice.call(root.querySelectorAll('[data-wb-tab]'));
+    var panels = Array.prototype.slice.call(root.querySelectorAll('[data-wb-panel]'));
+    if (!tabs.length || !panels.length) return;
+
+    function activate(key, moveFocus) {
+      tabs.forEach(function (tab) {
+        var isActive = tab.getAttribute('data-wb-tab') === key;
+        tab.setAttribute('aria-selected', isActive ? 'true' : 'false');
+        tab.setAttribute('tabindex', isActive ? '0' : '-1');
+        if (isActive && moveFocus) tab.focus();
+      });
+
+      panels.forEach(function (panel) {
+        panel.hidden = panel.getAttribute('data-wb-panel') !== key;
+      });
+    }
+
+    var initial = tabs[0].getAttribute('data-wb-tab') || 'ingredients';
+    activate(initial, false);
+
+    tabs.forEach(function (tab, index) {
+      tab.addEventListener('click', function () {
+        activate(tab.getAttribute('data-wb-tab') || initial, false);
+      });
+
+      tab.addEventListener('keydown', function (event) {
+        var nextIndex = index;
+
+        if (event.key === 'ArrowRight') {
+          nextIndex = (index + 1) % tabs.length;
+        } else if (event.key === 'ArrowLeft') {
+          nextIndex = (index - 1 + tabs.length) % tabs.length;
+        } else if (event.key === 'Home') {
+          nextIndex = 0;
+        } else if (event.key === 'End') {
+          nextIndex = tabs.length - 1;
+        } else {
+          return;
+        }
+
+        event.preventDefault();
+        var nextTab = tabs[nextIndex];
+        activate(nextTab.getAttribute('data-wb-tab') || initial, true);
+      });
+    });
+  })();
+</script>

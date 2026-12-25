@@ -1,0 +1,589 @@
+---
+import siteConfig from '../config/site.config.json';
+import { withBase } from '../lib/site';
+
+interface Props {
+  upgradeCtaId?: string;
+}
+
+const { upgradeCtaId = 'home_calc_upgrade' } = Astro.props;
+const proKitHref = withBase('/pro-kit/');
+const pricingGuideHref = withBase('/guides/custom-cake-pricing-formula-home-bakers/');
+const weddingToolHref = withBase('/tools/wedding-cake-servings-quote/');
+
+const presets = [
+  { key: 'custom-cake', label: '8" 3-Layer Custom Cake' },
+  { key: 'cupcakes', label: '24 Gourmet Cupcakes' },
+  { key: 'two-tier', label: '2-Tier Celebration Cake' },
+];
+---
+
+<div class="calculator-card" id="cake-cost-calculator" data-cake-calculator>
+  <div class="calculator-top">
+    <div>
+      <span class="calculator-title">Cake Batch Cost &amp; Margin Calculator</span>
+      <p class="calculator-sub">Built for real home kitchens — every number updates as you type.</p>
+    </div>
+    <div class="preset-row" role="group" aria-label="Baking presets">
+      {presets.map((preset, index) => (
+        <button
+          class:list={['preset-btn', { 'is-active': index === 0 }]}
+          type="button"
+          data-preset={preset.key}
+          aria-pressed={index === 0 ? 'true' : 'false'}
+        >
+          {preset.label}
+        </button>
+      ))}
+    </div>
+  </div>
+
+  <div class="calc-body">
+    <div class="calc-form">
+      <div class="tool-block">
+        <div class="subhead-row">
+          <h3 class="tool-subhead">Ingredients</h3>
+          <span class="tiny-note">Cost per gram × batch grams</span>
+        </div>
+        <div class="ingredient-head" aria-hidden="true">
+          <span>Ingredient</span>
+          <span>Pack price</span>
+          <span>Pack grams</span>
+          <span>Used grams</span>
+          <span>Line cost</span>
+          <span></span>
+        </div>
+        <div class="ingredient-rows" id="cc-ingredient-rows"></div>
+        <button class="ing-add-btn" id="cc-add-ingredient" type="button">
+          + Add ingredient
+        </button>
+      </div>
+
+      <div class="tool-block">
+        <h3 class="tool-subhead">Batch costs &amp; pricing</h3>
+        <div class="settings-grid">
+          <div class="field">
+            <label for="cc-waste">Waste buffer <span>%</span></label>
+            <input id="cc-waste" type="number" min="0" max="50" step="1" value="8" inputmode="decimal" />
+          </div>
+          <div class="field">
+            <label for="cc-packaging">Packaging <span>box, board, ribbon</span></label>
+            <input id="cc-packaging" type="number" min="0" step="0.01" value="2.80" inputmode="decimal" />
+          </div>
+          <div class="field">
+            <label for="cc-hours">Labor hours</label>
+            <input id="cc-hours" type="number" min="0" step="0.25" value="2.5" inputmode="decimal" />
+          </div>
+          <div class="field">
+            <label for="cc-rate">Hourly rate <span>$</span></label>
+            <input id="cc-rate" type="number" min="0" step="1" value="22" inputmode="decimal" />
+          </div>
+          <div class="field">
+            <label for="cc-overhead">Overhead <span>utilities, admin</span></label>
+            <input id="cc-overhead" type="number" min="0" step="0.01" value="1.50" inputmode="decimal" />
+          </div>
+          <div class="field">
+            <label for="cc-margin">Target margin <span>% of price</span></label>
+            <input id="cc-margin" type="number" min="0" max="90" step="1" value="60" inputmode="decimal" />
+          </div>
+          <div class="field field--full">
+            <label for="cc-servings">Total servings <span>slices, cupcakes or portions</span></label>
+            <input id="cc-servings" type="number" min="1" step="1" value="12" inputmode="numeric" />
+          </div>
+        </div>
+      </div>
+
+      <div class="calc-actions">
+        <button class="btn btn--primary" id="cc-calc" type="button">Calculate Quote</button>
+        <button class="btn btn--ghost" id="cc-copy" type="button">Copy client quote</button>
+      </div>
+      <p class="calc-note">
+        The quote uses a true margin on price, not a casual markup. Deposit and
+        balance wording are included in the copied quote.
+      </p>
+    </div>
+
+    <aside class="calc-result">
+      <div class="result-kicker">Your real quote</div>
+
+      <div class="result-quote">
+        <p class="result-label">Suggested client quote</p>
+        <p class="result-main">
+          <span class="currency">$</span><span id="cc-quote">0.00</span>
+        </p>
+        <p class="result-sub" id="cc-quote-sub">per serving · 12 servings</p>
+      </div>
+
+      <div class="result-grid">
+        <div class="result-metric">
+          <p class="result-metric__label">Total true cost</p>
+          <p class="result-metric__value" id="cc-total">$0.00</p>
+          <p class="result-metric__sub">Waste, packaging, labor &amp; overhead</p>
+        </div>
+        <div class="result-metric">
+          <p class="result-metric__label">Cost per serving</p>
+          <p class="result-metric__value" id="cc-per-serving">$0.00</p>
+          <p class="result-metric__sub">Your absolute floor</p>
+        </div>
+        <div class="result-metric">
+          <p class="result-metric__label">Break-even total</p>
+          <p class="result-metric__value" id="cc-breakeven">$0.00</p>
+          <p class="result-metric__sub">Lowest safe price for the batch</p>
+        </div>
+        <div class="result-metric result-metric--profit">
+          <p class="result-metric__label">Net profit</p>
+          <p class="result-metric__value" id="cc-profit">$0.00</p>
+          <p class="result-metric__sub" id="cc-profit-sub">0% realized margin</p>
+        </div>
+      </div>
+
+      <div class="cost-bar-wrap">
+        <div class="cost-bar-head">
+          <span>Where the cost goes</span>
+          <span class="tabular">100%</span>
+        </div>
+        <div class="cost-bar" aria-hidden="true">
+          <span class="cost-seg cost-seg--ingredients" data-cost-seg="ingredients"></span>
+          <span class="cost-seg cost-seg--packaging" data-cost-seg="packaging"></span>
+          <span class="cost-seg cost-seg--labor" data-cost-seg="labor"></span>
+          <span class="cost-seg cost-seg--overhead" data-cost-seg="overhead"></span>
+        </div>
+        <ul class="cost-legend">
+          <li>
+            <span class="legend-label"><i class="legend-dot legend-dot--ingredients"></i>Ingredients + waste</span>
+            <strong data-cost-share="ingredients">0%</strong>
+          </li>
+          <li>
+            <span class="legend-label"><i class="legend-dot legend-dot--packaging"></i>Packaging</span>
+            <strong data-cost-share="packaging">0%</strong>
+          </li>
+          <li>
+            <span class="legend-label"><i class="legend-dot legend-dot--labor"></i>Labor</span>
+            <strong data-cost-share="labor">0%</strong>
+          </li>
+          <li>
+            <span class="legend-label"><i class="legend-dot legend-dot--overhead"></i>Overhead</span>
+            <strong data-cost-share="overhead">0%</strong>
+          </li>
+        </ul>
+      </div>
+
+      <div class="upgrade-strip">
+        <div class="upgrade-strip__text">
+          <strong>Want this ready for every order?</strong>
+          <span>
+            The Pro Kit keeps your ingredient costs, recipes and client quotes in
+            one offline workbook — no rebuilding tabs.
+          </span>
+        </div>
+        <a
+          class="btn btn--light"
+          href={proKitHref}
+          data-track-cta={upgradeCtaId}
+        >
+          Explore the ${siteConfig.productPriceUsd} Pro Kit
+        </a>
+        <div class="upgrade-strip__links">
+          <a href={pricingGuideHref}>Read the pricing formula guide</a>
+          <a href={weddingToolHref}>Planning a tiered cake? →</a>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <div class="toast" id="cc-toast" role="status" aria-live="polite"></div>
+  <noscript>
+    <p class="calc-note">
+      Enable JavaScript to use the live calculator. The formulas in the guide
+      below work in any spreadsheet.
+    </p>
+  </noscript>
+</div>
+
+<script>
+  (function () {
+    var PRESETS = {
+      'custom-cake': {
+        label: '8" 3-Layer Custom Cake',
+        ingredients: [
+          { name: 'Cake flour', packPrice: 8.5, packGrams: 1000, usedGrams: 420 },
+          { name: 'Cane sugar', packPrice: 3.2, packGrams: 1000, usedGrams: 360 },
+          { name: 'Unsalted butter', packPrice: 12, packGrams: 1000, usedGrams: 340 },
+          { name: 'Eggs', packPrice: 6.5, packGrams: 600, usedGrams: 300 },
+          { name: 'Heavy cream', packPrice: 8, packGrams: 1000, usedGrams: 400 },
+          { name: 'Cream cheese', packPrice: 9, packGrams: 1000, usedGrams: 450 },
+          { name: 'Vanilla + salt', packPrice: 5, packGrams: 250, usedGrams: 20 },
+          { name: 'Fresh berries', packPrice: 7.5, packGrams: 500, usedGrams: 180 }
+        ],
+        waste: 8,
+        packaging: 2.8,
+        hours: 2.5,
+        rate: 22,
+        overhead: 1.5,
+        margin: 60,
+        servings: 12
+      },
+      cupcakes: {
+        label: '24 Gourmet Cupcakes',
+        ingredients: [
+          { name: 'Cake flour', packPrice: 8.5, packGrams: 1000, usedGrams: 360 },
+          { name: 'Cane sugar', packPrice: 3.2, packGrams: 1000, usedGrams: 300 },
+          { name: 'Unsalted butter', packPrice: 12, packGrams: 1000, usedGrams: 500 },
+          { name: 'Eggs', packPrice: 6.5, packGrams: 600, usedGrams: 220 },
+          { name: 'Whole milk', packPrice: 4, packGrams: 1000, usedGrams: 240 },
+          { name: 'Vanilla + salt', packPrice: 5, packGrams: 250, usedGrams: 18 },
+          { name: 'Powdered sugar', packPrice: 4, packGrams: 1000, usedGrams: 500 },
+          { name: 'Sprinkles & liners', packPrice: 7, packGrams: 200, usedGrams: 60 }
+        ],
+        waste: 6,
+        packaging: 4.8,
+        hours: 2,
+        rate: 20,
+        overhead: 1.2,
+        margin: 65,
+        servings: 24
+      },
+      'two-tier': {
+        label: '2-Tier Celebration Cake',
+        ingredients: [
+          { name: 'Cake flour', packPrice: 8.5, packGrams: 1000, usedGrams: 900 },
+          { name: 'Cane sugar', packPrice: 3.2, packGrams: 1000, usedGrams: 800 },
+          { name: 'Unsalted butter', packPrice: 12, packGrams: 1000, usedGrams: 760 },
+          { name: 'Eggs', packPrice: 6.5, packGrams: 600, usedGrams: 650 },
+          { name: 'Heavy cream', packPrice: 8, packGrams: 1000, usedGrams: 700 },
+          { name: 'Cream cheese', packPrice: 9, packGrams: 1000, usedGrams: 800 },
+          { name: 'Dark chocolate', packPrice: 9.5, packGrams: 1000, usedGrams: 350 },
+          { name: 'Vanilla + salt', packPrice: 5, packGrams: 250, usedGrams: 40 },
+          { name: 'Fresh berries & florals', packPrice: 10, packGrams: 500, usedGrams: 420 }
+        ],
+        waste: 9,
+        packaging: 6.5,
+        hours: 4.5,
+        rate: 24,
+        overhead: 3.5,
+        margin: 60,
+        servings: 30
+      }
+    };
+
+    var root = document.querySelector('[data-cake-calculator]');
+    if (!root) return;
+
+    var rowsEl = root.querySelector('#cc-ingredient-rows');
+    var toastEl = root.querySelector('#cc-toast');
+    var addButton = root.querySelector('#cc-add-ingredient');
+    var calcButton = root.querySelector('#cc-calc');
+    var copyButton = root.querySelector('#cc-copy');
+
+    if (!rowsEl || !toastEl) return;
+
+    var activePreset = 'custom-cake';
+    var lastQuote = null;
+    var toastTimer = null;
+
+    var currency = new Intl.NumberFormat('en-US', {
+      style: 'currency',
+      currency: 'USD',
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
+    });
+
+    var plainNumber = new Intl.NumberFormat('en-US', {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
+    });
+
+    function money(value) {
+      return currency.format(Number.isFinite(value) ? value : 0);
+    }
+
+    function number(value, fallback) {
+      var parsed = parseFloat(String(value));
+      return Number.isFinite(parsed) ? parsed : fallback || 0;
+    }
+
+    function clamp(value, min, max) {
+      return Math.min(max, Math.max(min, value));
+    }
+
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, function (character) {
+        return {
+          '&': '&amp;',
+          '<': '&lt;',
+          '>': '&gt;',
+          '"': '&quot;',
+          "'": '&#39;'
+        }[character];
+      });
+    }
+
+    function setText(selector, text) {
+      var el = root.querySelector(selector);
+      if (el) el.textContent = text;
+    }
+
+    function setValue(selector, value) {
+      var el = root.querySelector(selector);
+      if (el) el.value = String(value);
+    }
+
+    function showToast(message) {
+      toastEl.textContent = message;
+      toastEl.classList.add('is-visible');
+      if (toastTimer) window.clearTimeout(toastTimer);
+      toastTimer = window.setTimeout(function () {
+        toastEl.classList.remove('is-visible');
+      }, 2600);
+    }
+
+    function addIngredientRow(item) {
+      var row = document.createElement('div');
+      row.className = 'ingredient-row';
+      row.innerHTML =
+        '<input class="ing-name" type="text" value="' + escapeHtml(item.name || '') + '" aria-label="Ingredient name" placeholder="Ingredient" autocomplete="off" />' +
+        '<label class="mini-field"><span>Pack price ($)</span><input class="ing-price" type="number" min="0" step="0.01" value="' + number(item.packPrice, 0).toFixed(2) + '" aria-label="Pack price in dollars" inputmode="decimal" /></label>' +
+        '<label class="mini-field"><span>Pack grams (g)</span><input class="ing-pack" type="number" min="0" step="1" value="' + Math.max(0, number(item.packGrams, 0)) + '" aria-label="Pack weight in grams" inputmode="decimal" /></label>' +
+        '<label class="mini-field"><span>Used grams (g)</span><input class="ing-used" type="number" min="0" step="1" value="' + Math.max(0, number(item.usedGrams, 0)) + '" aria-label="Grams used in this batch" inputmode="decimal" /></label>' +
+        '<span class="ing-line-cost" data-line-cost>$0.00</span>' +
+        '<button class="icon-btn ing-remove" type="button" aria-label="Remove ingredient" title="Remove ingredient">×</button>';
+      rowsEl.appendChild(row);
+    }
+
+    function loadPreset(key) {
+      var preset = PRESETS[key];
+      if (!preset) return;
+
+      activePreset = key;
+      rowsEl.innerHTML = '';
+      preset.ingredients.forEach(addIngredientRow);
+
+      setValue('#cc-waste', preset.waste);
+      setValue('#cc-packaging', preset.packaging);
+      setValue('#cc-hours', preset.hours);
+      setValue('#cc-rate', preset.rate);
+      setValue('#cc-overhead', preset.overhead);
+      setValue('#cc-margin', preset.margin);
+      setValue('#cc-servings', preset.servings);
+
+      var presetButtons = root.querySelectorAll('[data-preset]');
+      presetButtons.forEach(function (button) {
+        var isActive = button.getAttribute('data-preset') === key;
+        button.classList.toggle('is-active', isActive);
+        button.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+      });
+
+      calculate(false);
+    }
+
+    function calculate(track) {
+      var ingredientBase = 0;
+
+      rowsEl.querySelectorAll('.ingredient-row').forEach(function (row) {
+        var priceInput = row.querySelector('.ing-price');
+        var packInput = row.querySelector('.ing-pack');
+        var usedInput = row.querySelector('.ing-used');
+        var lineEl = row.querySelector('[data-line-cost]');
+
+        var packPrice = Math.max(0, number(priceInput ? priceInput.value : 0, 0));
+        var packGrams = Math.max(0, number(packInput ? packInput.value : 0, 0));
+        var usedGrams = Math.max(0, number(usedInput ? usedInput.value : 0, 0));
+        var lineCost = packGrams > 0 ? (packPrice / packGrams) * usedGrams : 0;
+
+        ingredientBase += lineCost;
+        if (lineEl) lineEl.textContent = money(lineCost);
+      });
+
+      var wastePct = clamp(number(root.querySelector('#cc-waste') ? root.querySelector('#cc-waste').value : 8, 8), 0, 50);
+      var packaging = Math.max(0, number(root.querySelector('#cc-packaging') ? root.querySelector('#cc-packaging').value : 0, 0));
+      var hours = Math.max(0, number(root.querySelector('#cc-hours') ? root.querySelector('#cc-hours').value : 0, 0));
+      var hourlyRate = Math.max(0, number(root.querySelector('#cc-rate') ? root.querySelector('#cc-rate').value : 0, 0));
+      var overhead = Math.max(0, number(root.querySelector('#cc-overhead') ? root.querySelector('#cc-overhead').value : 0, 0));
+      var targetMargin = clamp(number(root.querySelector('#cc-margin') ? root.querySelector('#cc-margin').value : 60, 60), 0, 90);
+      var servings = Math.max(1, Math.round(number(root.querySelector('#cc-servings') ? root.querySelector('#cc-servings').value : 1, 1)));
+
+      var wasteCost = ingredientBase * (wastePct / 100);
+      var ingredientsTotal = ingredientBase + wasteCost;
+      var labor = hours * hourlyRate;
+      var totalCost = ingredientsTotal + packaging + labor + overhead;
+      var quote = totalCost / (1 - targetMargin / 100);
+      var profit = quote - totalCost;
+      var costPerServing = totalCost / servings;
+      var quotePerServing = quote / servings;
+      var realizedMargin = quote > 0 ? (profit / quote) * 100 : 0;
+
+      setText('#cc-total', money(totalCost));
+      setText('#cc-per-serving', money(costPerServing));
+      setText('#cc-breakeven', money(totalCost));
+      setText('#cc-quote', plainNumber.format(quote));
+      setText(
+        '#cc-quote-sub',
+        money(quotePerServing) + ' per serving · ' + servings + ' servings · ' + targetMargin.toFixed(0) + '% target margin'
+      );
+      setText('#cc-profit', money(profit));
+      setText('#cc-profit-sub', realizedMargin.toFixed(0) + '% realized margin on price');
+
+      var shares = [
+        { key: 'ingredients', value: ingredientsTotal },
+        { key: 'packaging', value: packaging },
+        { key: 'labor', value: labor },
+        { key: 'overhead', value: overhead }
+      ];
+
+      shares.forEach(function (share) {
+        var pct = totalCost > 0 ? (share.value / totalCost) * 100 : 0;
+        var segment = root.querySelector('[data-cost-seg="' + share.key + '"]');
+        var label = root.querySelector('[data-cost-share="' + share.key + '"]');
+        if (segment) segment.style.width = pct.toFixed(2) + '%';
+        if (label) label.textContent = pct.toFixed(1) + '%';
+      });
+
+      lastQuote = {
+        totalCost: totalCost,
+        ingredientsTotal: ingredientsTotal,
+        packaging: packaging,
+        labor: labor,
+        overhead: overhead,
+        quote: quote,
+        profit: profit,
+        costPerServing: costPerServing,
+        quotePerServing: quotePerServing,
+        realizedMargin: realizedMargin,
+        servings: servings,
+        targetMargin: targetMargin,
+        presetLabel: PRESETS[activePreset] ? PRESETS[activePreset].label : 'Custom bake'
+      };
+
+      if (track) {
+        window.trackBakeEvent?.('tool_calculate', {
+          tool: 'cake-cost-calculator',
+          preset: activePreset,
+          servings: servings,
+          target_margin: targetMargin,
+          suggested_quote: Number(quote.toFixed(2))
+        });
+      }
+    }
+
+    function buildQuoteText() {
+      if (!lastQuote) calculate(false);
+      var data = lastQuote;
+      var dateLabel = new Date().toLocaleDateString('en-US', {
+        month: 'long',
+        day: 'numeric',
+        year: 'numeric'
+      });
+
+      return [
+        'BAKEMARGIN CLIENT QUOTE',
+        data.presetLabel,
+        'Prepared: ' + dateLabel,
+        '',
+        'Servings: ' + data.servings,
+        'Total quote: ' + money(data.quote),
+        'Price per serving: ' + money(data.quotePerServing),
+        'Estimated net profit: ' + money(data.profit) + ' (' + data.realizedMargin.toFixed(0) + '% margin)',
+        '',
+        'What is included:',
+        '- Ingredients and recipe testing allowance',
+        '- Packaging, labor and overhead',
+        '',
+        'Payment terms:',
+        '- 50% deposit to confirm the order',
+        '- Remaining balance due 7 days before pickup or delivery',
+        '',
+        'This quote is valid for 14 days. Made in a home kitchen.'
+      ].join('\n');
+    }
+
+    function fallbackCopy(text) {
+      var textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.setAttribute('readonly', '');
+      textarea.style.position = 'fixed';
+      textarea.style.top = '-1000px';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      var copied = false;
+      try {
+        copied = document.execCommand('copy');
+      } catch (error) {
+        copied = false;
+      }
+      document.body.removeChild(textarea);
+      return copied;
+    }
+
+    function copyQuote() {
+      var text = buildQuoteText();
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(
+          function () {
+            showToast('Copied! Paste it into your client email or DM.');
+          },
+          function () {
+            var copied = fallbackCopy(text);
+            showToast(copied ? 'Copied! Paste it into your client email or DM.' : 'Copy failed. Please select and copy the quote.');
+          }
+        );
+      } else {
+        var copied = fallbackCopy(text);
+        showToast(copied ? 'Copied! Paste it into your client email or DM.' : 'Copy failed. Please select and copy the quote.');
+      }
+    }
+
+    root.addEventListener('click', function (event) {
+      if (!(event.target instanceof Element)) return;
+
+      var presetButton = event.target.closest('[data-preset]');
+      if (presetButton) {
+        var key = presetButton.getAttribute('data-preset');
+        if (key) loadPreset(key);
+        return;
+      }
+
+      var removeButton = event.target.closest('.ing-remove');
+      if (removeButton) {
+        var row = removeButton.closest('.ingredient-row');
+        if (!row) return;
+        if (rowsEl.querySelectorAll('.ingredient-row').length <= 1) {
+          showToast('Keep at least one ingredient row.');
+          return;
+        }
+        row.remove();
+        calculate(false);
+      }
+    });
+
+    root.addEventListener('input', function (event) {
+      if (!(event.target instanceof Element)) return;
+      if (event.target.closest('.ingredient-row') || event.target.closest('.calc-form .settings-grid')) {
+        calculate(false);
+      }
+    });
+
+    if (addButton) {
+      addButton.addEventListener('click', function () {
+        addIngredientRow({ name: 'New ingredient', packPrice: 0, packGrams: 100, usedGrams: 0 });
+        var lastRow = rowsEl.querySelector('.ingredient-row:last-child');
+        var nameInput = lastRow ? lastRow.querySelector('.ing-name') : null;
+        if (nameInput) nameInput.focus();
+        calculate(false);
+      });
+    }
+
+    if (calcButton) {
+      calcButton.addEventListener('click', function () {
+        calculate(true);
+        showToast('Quote calculated with your latest numbers.');
+      });
+    }
+
+    if (copyButton) {
+      copyButton.addEventListener('click', copyQuote);
+    }
+
+    loadPreset('custom-cake');
+  })();
+</script>

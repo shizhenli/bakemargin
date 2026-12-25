@@ -1,0 +1,63 @@
+---
+import siteConfig from '../config/site.config.json';
+import { withBase } from '../lib/site';
+
+interface Props {
+  ctaId?: string;
+  eyebrow?: string;
+  title?: string;
+  description?: string;
+}
+
+const {
+  ctaId = 'pro_kit_cta',
+  eyebrow = 'Ready to price like a pro?',
+  title = 'Stop rebuilding spreadsheets every time you bake.',
+  description = 'The BakeMargin Pro Cost & Quote Kit gives you the ingredient library, recipe scaler, client quote sheet and monthly margin log — all in one calm, offline system.',
+} = Astro.props;
+
+const checkoutHref = withBase(siteConfig.checkoutUrl);
+const proKitHref = withBase('/pro-kit/');
+---
+
+<section class="section section--tight">
+  <div class="container">
+    <div class="cta-band">
+      <div>
+        <span class="eyebrow eyebrow--light">{eyebrow}</span>
+        <h2>{title}</h2>
+        <p>{description}</p>
+        <ul class="check-list check-list--light">
+          <li>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"></path></svg>
+            Editable Excel workbook + CSV starter — works offline
+          </li>
+          <li>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"></path></svg>
+            Client quote sheet, deposit tracker and monthly profit dashboard
+          </li>
+          <li>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"></path></svg>
+            One payment of ${siteConfig.productPriceUsd}. No monthly fees, ever.
+          </li>
+        </ul>
+      </div>
+
+      <div class="cta-band__card">
+        <span class="cta-band__kicker">One-time purchase</span>
+        <div class="cta-band__price">
+          <span>$</span>{siteConfig.productPriceUsd}<small>USD</small>
+        </div>
+        <a
+          class="btn btn--primary btn--block"
+          href={checkoutHref}
+          data-track-cta={ctaId}
+        >
+          Get the Pro Kit
+        </a>
+        <a class="cta-band__link" href={proKitHref}>See everything inside →</a>
+        <p>Instant download · Works offline · 14-day guarantee</p>
+      </div>
+    </div>
+  </div>
+</section>

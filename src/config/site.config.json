@@ -1,0 +1,18 @@
+{
+  "siteId": "G01-bakemargin",
+  "brandName": "BakeMargin",
+  "tagline": "Modern Costing Tools & Offline Spreadsheets for Home Bakers",
+  "siteUrl": "https://shizhenli.github.io",
+  "basePath": "/bakemargin",
+  "ga4MeasurementId": "",
+  "productName": "BakeMargin Pro Cost & Quote Kit",
+  "productPriceUsd": 9,
+  "checkoutUrl": "https://www.creem.io/payment/prod_1KjiKI1Yl4vCbybGMZCZzc",
+  "supportEmail": "lshizhen56@gmail.com",
+  "theme": {
+    "bg": "#FAF7F2",
+    "ink": "#1E1916",
+    "accent": "#C26D2D",
+    "secondary": "#2F6B57"
+  }
+}

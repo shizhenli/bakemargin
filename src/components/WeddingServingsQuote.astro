@@ -1,0 +1,484 @@
+---
+import siteConfig from '../config/site.config.json';
+import { withBase } from '../lib/site';
+
+interface Props {
+  upgradeCtaId?: string;
+}
+
+const { upgradeCtaId = 'tool_wedding_upgrade' } = Astro.props;
+const proKitHref = withBase('/pro-kit/');
+const pricingGuideHref = withBase('/guides/custom-cake-pricing-formula-home-bakers/');
+const cakeCostHref = withBase('/tools/cake-cost-calculator/');
+---
+
+<div class="calculator-card" id="wedding-cake-quote" data-wedding-calculator>
+  <div class="calculator-top">
+    <div>
+      <span class="calculator-title">Wedding &amp; Tiered Cake Servings Quote</span>
+      <p class="calculator-sub">Build a 2–4 tier lineup and get servings, price range, deposit and balance.</p>
+    </div>
+    <div class="preset-row">
+      <span class="meta-pill meta-pill--warm">50% deposit calculated automatically</span>
+    </div>
+  </div>
+
+  <div class="calc-body">
+    <div class="calc-form">
+      <div class="tool-block">
+        <h3 class="tool-subhead">Cutting style</h3>
+        <div class="segmented" role="radiogroup" aria-label="Cutting style">
+          <label class="segment">
+            <input type="radio" name="wedding-style" value="wedding" checked />
+            <span>
+              <strong>Wedding</strong>
+              <small>1 × 2 inch slices · more servings</small>
+            </span>
+          </label>
+          <label class="segment">
+            <input type="radio" name="wedding-style" value="party" />
+            <span>
+              <strong>Party</strong>
+              <small>2 × 2 inch slices · generous portions</small>
+            </span>
+          </label>
+        </div>
+      </div>
+
+      <div class="tool-block">
+        <div class="subhead-row">
+          <h3 class="tool-subhead">Tier lineup</h3>
+          <span class="tiny-note">2–4 tiers · round or square</span>
+        </div>
+        <div class="tier-list" id="wq-tiers"></div>
+        <div class="tier-actions">
+          <button class="tier-add-btn" type="button" id="wq-add-tier">+ Add tier</button>
+          <button class="btn btn--ghost btn--sm" type="button" id="wq-reset-tiers">Reset tiers</button>
+        </div>
+      </div>
+
+      <div class="tool-block">
+        <h3 class="tool-subhead">Your pricing</h3>
+        <div class="settings-grid">
+          <div class="field">
+            <label for="wq-low">Low price / serving <span>$</span></label>
+            <input id="wq-low" type="number" min="0" step="0.5" value="7" inputmode="decimal" />
+          </div>
+          <div class="field">
+            <label for="wq-high">High price / serving <span>$</span></label>
+            <input id="wq-high" type="number" min="0" step="0.5" value="10" inputmode="decimal" />
+          </div>
+        </div>
+        <div class="field field--spaced">
+          <label for="wq-complexity">Decoration complexity</label>
+          <select id="wq-complexity">
+            <option value="1" data-short="Clean buttercream finish">Clean buttercream finish (1.00×)</option>
+            <option value="1.15" data-short="Piped florals &amp; texture" selected>Piped florals &amp; palette-knife texture (1.15×)</option>
+            <option value="1.3" data-short="Fondant + fresh florals">Fondant finish + fresh florals (1.30×)</option>
+            <option value="1.55" data-short="Sculpted &amp; custom work">Sculpted details &amp; custom topper work (1.55×)</option>
+          </select>
+          <p class="field-hint">
+            The multiplier covers extra labor, materials and handling risk. It
+            is applied to your per-serving range, not added as a flat fee.
+          </p>
+        </div>
+      </div>
+
+      <div class="calc-actions">
+        <button class="btn btn--primary" type="button" id="wq-calc">Build My Quote</button>
+        <button class="btn btn--ghost" type="button" id="wq-reset">Start over</button>
+      </div>
+      <p class="calc-note">
+        Serving counts are standard home-bakery estimates for 4-inch-tall tiers.
+        Confirm the final cut size with your client before you order supplies.
+      </p>
+    </div>
+
+    <aside class="calc-result">
+      <div class="result-kicker">Tiered cake quote estimate</div>
+
+      <div class="result-quote">
+        <p class="result-label">Suggested price range</p>
+        <p class="result-main result-main--range" id="wq-total-range">$0 – $0</p>
+        <p class="result-sub" id="wq-quote-sub">42 servings · 3 tiers · Wedding cuts</p>
+      </div>
+
+      <div class="result-grid">
+        <div class="result-metric">
+          <p class="result-metric__label">Total servings</p>
+          <p class="result-metric__value" id="wq-servings">42</p>
+          <p class="result-metric__sub" id="wq-servings-sub">1 × 2 in wedding slices</p>
+        </div>
+        <div class="result-metric">
+          <p class="result-metric__label">Decoration factor</p>
+          <p class="result-metric__value" id="wq-complexity-value">1.15×</p>
+          <p class="result-metric__sub" id="wq-complexity-label">Piped florals &amp; texture</p>
+        </div>
+        <div class="result-metric result-metric--accent">
+          <p class="result-metric__label">Deposit due now (50%)</p>
+          <p class="result-metric__value" id="wq-deposit">$0 – $0</p>
+          <p class="result-metric__sub">Confirms the date</p>
+        </div>
+        <div class="result-metric">
+          <p class="result-metric__label">Balance before delivery</p>
+          <p class="result-metric__value" id="wq-balance">$0 – $0</p>
+          <p class="result-metric__sub">Usually due 7 days before the event</p>
+        </div>
+      </div>
+
+      <div class="wedding-breakdown">
+        <p class="result-label">Tier breakdown</p>
+        <div id="wq-breakdown"></div>
+      </div>
+
+      <div class="upgrade-strip">
+        <div class="upgrade-strip__text">
+          <strong>Quote multi-tier orders without rebuilding the math.</strong>
+          <span>
+            The Pro Kit saves your serving chart, complexity pricing and deposit
+            terms in one clean client quote sheet.
+          </span>
+        </div>
+        <a
+          class="btn btn--light"
+          href={proKitHref}
+          data-track-cta={upgradeCtaId}
+        >
+          Explore the ${siteConfig.productPriceUsd} Pro Kit
+        </a>
+        <div class="upgrade-strip__links">
+          <a href={pricingGuideHref}>Read the pricing formula guide</a>
+          <a href={cakeCostHref}>Cost the whole cake →</a>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <div class="toast" id="wq-toast" role="status" aria-live="polite"></div>
+  <noscript>
+    <p class="calc-note">
+      Enable JavaScript to build the quote automatically. The serving chart on
+      this page works with pen and paper too.
+    </p>
+  </noscript>
+</div>
+
+<script>
+  (function () {
+    var SERVINGS = {
+      round: {
+        '6': { party: 12, wedding: 8 },
+        '8': { party: 20, wedding: 14 },
+        '9': { party: 24, wedding: 16 },
+        '10': { party: 30, wedding: 20 },
+        '12': { party: 44, wedding: 30 },
+        '14': { party: 58, wedding: 40 },
+        '16': { party: 76, wedding: 50 }
+      },
+      square: {
+        '6': { party: 18, wedding: 12 },
+        '8': { party: 28, wedding: 20 },
+        '9': { party: 36, wedding: 24 },
+        '10': { party: 42, wedding: 30 },
+        '12': { party: 60, wedding: 48 },
+        '14': { party: 80, wedding: 60 },
+        '16': { party: 100, wedding: 80 }
+      }
+    };
+
+    var SIZES = [6, 8, 9, 10, 12, 14, 16];
+    var DEFAULT_TIERS = [
+      { shape: 'round', size: 10 },
+      { shape: 'round', size: 8 },
+      { shape: 'round', size: 6 }
+    ];
+
+    var root = document.querySelector('[data-wedding-calculator]');
+    if (!root) return;
+
+    var tiersEl = root.querySelector('#wq-tiers');
+    var toastEl = root.querySelector('#wq-toast');
+    var addTierButton = root.querySelector('#wq-add-tier');
+    if (!tiersEl || !toastEl) return;
+
+    var tiers = DEFAULT_TIERS.map(function (tier) {
+      return { shape: tier.shape, size: tier.size };
+    });
+    var toastTimer = null;
+
+    var currency = new Intl.NumberFormat('en-US', {
+      style: 'currency',
+      currency: 'USD',
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
+    });
+
+    function money(value) {
+      return currency.format(Number.isFinite(value) ? value : 0);
+    }
+
+    function clamp(value, min, max) {
+      return Math.min(max, Math.max(min, value));
+    }
+
+    function readNumber(selector, fallback) {
+      var input = root.querySelector(selector);
+      var parsed = parseFloat(input ? String(input.value) : '');
+      return Number.isFinite(parsed) ? parsed : fallback;
+    }
+
+    function setText(selector, value) {
+      var el = root.querySelector(selector);
+      if (el) el.textContent = value;
+    }
+
+    function showToast(message) {
+      toastEl.textContent = message;
+      toastEl.classList.add('is-visible');
+      if (toastTimer) window.clearTimeout(toastTimer);
+      toastTimer = window.setTimeout(function () {
+        toastEl.classList.remove('is-visible');
+      }, 2600);
+    }
+
+    function shapeOptions(selected) {
+      return (
+        '<option value="round"' + (selected === 'round' ? ' selected' : '') + '>Round</option>' +
+        '<option value="square"' + (selected === 'square' ? ' selected' : '') + '>Square</option>'
+      );
+    }
+
+    function sizeOptions(selected) {
+      return SIZES.map(function (size) {
+        return '<option value="' + size + '"' + (Number(selected) === size ? ' selected' : '') + '>' + size + '&quot;</option>';
+      }).join('');
+    }
+
+    function updateTierButtons() {
+      if (addTierButton) {
+        addTierButton.disabled = tiers.length >= 4;
+      }
+      tiersEl.querySelectorAll('.tier-remove').forEach(function (button) {
+        button.disabled = tiers.length <= 2;
+      });
+    }
+
+    function renderTiers() {
+      tiersEl.innerHTML = '';
+
+      tiers.forEach(function (tier, index) {
+        var row = document.createElement('div');
+        row.className = 'tier-row';
+        row.setAttribute('data-tier-index', String(index));
+
+        var shapeId = 'wq-tier-shape-' + index;
+        var sizeId = 'wq-tier-size-' + index;
+
+        row.innerHTML =
+          '<div class="tier-number">Tier ' + (index + 1) + '</div>' +
+          '<div class="field"><label for="' + shapeId + '">Shape</label><select class="tier-shape" id="' + shapeId + '">' + shapeOptions(tier.shape) + '</select></div>' +
+          '<div class="field"><label for="' + sizeId + '">Size</label><select class="tier-size" id="' + sizeId + '">' + sizeOptions(tier.size) + '</select></div>' +
+          '<button class="icon-btn tier-remove" type="button" aria-label="Remove tier ' + (index + 1) + '" title="Remove tier">×</button>';
+
+        tiersEl.appendChild(row);
+      });
+
+      updateTierButtons();
+    }
+
+    function syncTiersFromDom() {
+      var next = [];
+      tiersEl.querySelectorAll('.tier-row').forEach(function (row) {
+        var shapeSelect = row.querySelector('.tier-shape');
+        var sizeSelect = row.querySelector('.tier-size');
+        next.push({
+          shape: shapeSelect ? shapeSelect.value : 'round',
+          size: sizeSelect ? Number(sizeSelect.value) : 8
+        });
+      });
+      if (next.length) tiers = next;
+    }
+
+    function currentStyle() {
+      var checked = root.querySelector('input[name="wedding-style"]:checked');
+      return checked ? checked.value : 'wedding';
+    }
+
+    function calculate(track) {
+      syncTiersFromDom();
+
+      var style = currentStyle();
+      var servings = 0;
+      var breakdown = [];
+
+      tiers.forEach(function (tier, index) {
+        var chart = SERVINGS[tier.shape] && SERVINGS[tier.shape][String(tier.size)];
+        var tierServings = chart ? chart[style] || 0 : 0;
+        servings += tierServings;
+        breakdown.push({
+          index: index,
+          shape: tier.shape,
+          size: tier.size,
+          servings: tierServings
+        });
+      });
+
+      var priceA = Math.max(0, readNumber('#wq-low', 7));
+      var priceB = Math.max(0, readNumber('#wq-high', 10));
+      var lowPrice = Math.min(priceA, priceB);
+      var highPrice = Math.max(priceA, priceB);
+
+      var complexitySelect = root.querySelector('#wq-complexity');
+      var complexity = complexitySelect ? parseFloat(complexitySelect.value) || 1 : 1;
+      complexity = clamp(complexity, 0.5, 3);
+      var complexityShort = 'Clean buttercream finish';
+      if (complexitySelect && complexitySelect.selectedOptions && complexitySelect.selectedOptions[0]) {
+        complexityShort = complexitySelect.selectedOptions[0].getAttribute('data-short') || complexityShort;
+      }
+
+      var lowTotal = servings * lowPrice * complexity;
+      var highTotal = servings * highPrice * complexity;
+      var depositLow = lowTotal * 0.5;
+      var depositHigh = highTotal * 0.5;
+
+      setText('#wq-total-range', money(lowTotal) + ' – ' + money(highTotal));
+      setText(
+        '#wq-quote-sub',
+        servings + ' servings · ' + tiers.length + ' tiers · ' + (style === 'wedding' ? 'Wedding cuts' : 'Party cuts')
+      );
+      setText('#wq-servings', String(servings));
+      setText('#wq-servings-sub', style === 'wedding' ? '1 × 2 in wedding slices' : '2 × 2 in party slices');
+      setText('#wq-complexity-value', complexity.toFixed(2) + '×');
+      setText('#wq-complexity-label', complexityShort);
+      setText('#wq-deposit', money(depositLow) + ' – ' + money(depositHigh));
+      setText('#wq-balance', money(depositLow) + ' – ' + money(depositHigh));
+
+      var breakdownEl = root.querySelector('#wq-breakdown');
+      if (breakdownEl) {
+        breakdownEl.innerHTML = breakdown.map(function (tier) {
+          var low = tier.servings * lowPrice * complexity;
+          var high = tier.servings * highPrice * complexity;
+          var label = 'Tier ' + (tier.index + 1) + ' · ' + tier.size + '" ' + tier.shape;
+          return (
+            '<div class="breakdown-row">' +
+            '<span>' + label + ' · ' + tier.servings + ' servings</span>' +
+            '<strong>' + money(low) + ' – ' + money(high) + '</strong>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      if (track) {
+        window.trackBakeEvent?.('tool_calculate', {
+          tool: 'wedding-cake-servings-quote',
+          servings: servings,
+          tiers: tiers.length,
+          cutting_style: style,
+          complexity_factor: complexity,
+          low_quote: Number(lowTotal.toFixed(2)),
+          high_quote: Number(highTotal.toFixed(2))
+        });
+      }
+    }
+
+    function resetAll() {
+      tiers = DEFAULT_TIERS.map(function (tier) {
+        return { shape: tier.shape, size: tier.size };
+      });
+
+      var weddingRadio = root.querySelector('input[name="wedding-style"][value="wedding"]');
+      if (weddingRadio) weddingRadio.checked = true;
+
+      var lowInput = root.querySelector('#wq-low');
+      var highInput = root.querySelector('#wq-high');
+      var complexitySelect = root.querySelector('#wq-complexity');
+      if (lowInput) lowInput.value = '7';
+      if (highInput) highInput.value = '10';
+      if (complexitySelect) complexitySelect.value = '1.15';
+
+      renderTiers();
+      calculate(false);
+    }
+
+    root.addEventListener('click', function (event) {
+      if (!(event.target instanceof Element)) return;
+
+      var addButton = event.target.closest('#wq-add-tier');
+      if (addButton) {
+        if (tiers.length >= 4) {
+          showToast('The quote tool supports up to 4 tiers.');
+          return;
+        }
+        tiers.push({ shape: 'round', size: 6 });
+        renderTiers();
+        calculate(false);
+        return;
+      }
+
+      var resetTiersButton = event.target.closest('#wq-reset-tiers');
+      if (resetTiersButton) {
+        tiers = DEFAULT_TIERS.map(function (tier) {
+          return { shape: tier.shape, size: tier.size };
+        });
+        renderTiers();
+        calculate(false);
+        showToast('Tier lineup reset to 10", 8" and 6" round.');
+        return;
+      }
+
+      var removeButton = event.target.closest('.tier-remove');
+      if (removeButton) {
+        if (tiers.length <= 2) {
+          showToast('Keep at least 2 tiers.');
+          return;
+        }
+        var row = removeButton.closest('.tier-row');
+        var index = row ? Number(row.getAttribute('data-tier-index')) : -1;
+        if (index >= 0) {
+          syncTiersFromDom();
+          tiers.splice(index, 1);
+          renderTiers();
+          calculate(false);
+        }
+        return;
+      }
+
+      var calcButton = event.target.closest('#wq-calc');
+      if (calcButton) {
+        calculate(true);
+        showToast('Quote built — 50% deposit and balance are ready to review.');
+        return;
+      }
+
+      var resetButton = event.target.closest('#wq-reset');
+      if (resetButton) {
+        resetAll();
+        showToast('Quote reset to the sample 3-tier cake.');
+      }
+    });
+
+    function handleChange(event) {
+      if (!(event.target instanceof Element)) return;
+      if (
+        event.target.matches('input[name="wedding-style"]') ||
+        event.target.matches('.tier-shape') ||
+        event.target.matches('.tier-size') ||
+        event.target.matches('#wq-complexity')
+      ) {
+        calculate(false);
+      }
+    }
+
+    root.addEventListener('change', handleChange);
+
+    root.addEventListener('input', function (event) {
+      if (!(event.target instanceof Element)) return;
+      if (event.target.matches('#wq-low') || event.target.matches('#wq-high')) {
+        calculate(false);
+      }
+    });
+
+    renderTiers();
+    calculate(false);
+  })();
+</script>

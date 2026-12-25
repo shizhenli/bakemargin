@@ -1,0 +1,520 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CakeCostCalculator from '../components/CakeCostCalculator.astro';
+import WorkbookPreview from '../components/WorkbookPreview.astro';
+import StickyOffer from '../components/StickyOffer.astro';
+import siteConfig from '../config/site.config.json';
+import { absoluteUrl, withBase } from '../lib/site';
+import { getPublishedGuides, guidePath, formatGuideDate } from '../lib/guides';
+
+const guides = (await getPublishedGuides()).slice(0, 2);
+const checkoutHref = withBase(siteConfig.checkoutUrl);
+
+const faqs = [
+  {
+    q: 'Do I need Excel, Google Sheets or special software?',
+    a: 'The kit opens in Excel, Google Sheets, LibreOffice Calc and Numbers. The main workbook is a standard .xlsx file, and the ingredient starter is a plain .csv, so you can use whichever spreadsheet app you already have. No add-ins or macros are required.',
+  },
+  {
+    q: 'Is this a subscription or a one-time purchase?',
+    a: 'It is a one-time purchase of $9. There are no monthly fees, per-order charges or hidden renewals. The free web calculators stay free, and your workbook files are yours to keep and use offline.',
+  },
+  {
+    q: 'Will it work for my own recipes, not just the examples?',
+    a: 'Yes. Replace the example ingredient rows with your supplier prices, pack sizes and batch amounts. The linked formulas calculate cost per gram, scale your recipe to a new pan, and update your quote and margin automatically. You can also add rows for specialty ingredients.',
+  },
+  {
+    q: 'Is the kit useful if I already sell cakes?',
+    a: 'It is built for home bakers who are already taking paid orders and want a repeatable system. Use it to check whether a cake is actually profitable, to quote tiered cakes without guesswork, and to see your true monthly margin after ingredients, packaging, labor and overhead.',
+  },
+  {
+    q: 'How do I receive the files and what if I get stuck?',
+    a: 'Files are delivered as an instant digital download after checkout. If something does not open or you are unsure how to set up your prices, email support and we will help you get the workbook working. The kit also includes a one-page PDF quick-start card.',
+  },
+];
+
+const tools = [
+  {
+    href: withBase('/tools/cake-cost-calculator/'),
+    icon: 'calculator',
+    title: 'Cake Cost Calculator',
+    description: 'Cost a full batch with waste, packaging, labor and overhead, then get a margin-safe client quote.',
+    cta: 'Price a cake',
+  },
+  {
+    href: withBase('/tools/recipe-scaler/'),
+    icon: 'scaling',
+    title: 'Pan & Recipe Scaler',
+    description: 'Convert round, square or rectangular pans and layer counts with an exact batter multiplier and bake-time reminder.',
+    cta: 'Scale a recipe',
+  },
+  {
+    href: withBase('/tools/wedding-cake-servings-quote/'),
+    icon: 'tiers',
+    title: 'Wedding Cake Quote',
+    description: 'Build a 2–4 tier lineup, count servings, set your price range and split the 50% deposit and balance.',
+    cta: 'Quote a tiered cake',
+  },
+  {
+    href: withBase('/tools/delivery-packaging-cost/'),
+    icon: 'delivery',
+    title: 'Delivery & Packaging Cost',
+    description: 'Add round-trip mileage, travel time, packaging and fragile-tier handling without quietly absorbing the cost.',
+    cta: 'Price delivery',
+  },
+];
+
+const deliverables = [
+  {
+    icon: 'XLSX',
+    title: 'Pro Cost & Quote Workbook',
+    description: 'Four linked worksheets: Ingredient Library, Recipe Scaler, Client Quote Sheet and Monthly Margin Log.',
+    file: '.xlsx',
+  },
+  {
+    icon: 'CSV',
+    title: 'Ingredient Starter Library',
+    description: '60+ common home-bakery ingredients with editable pack sizes, pack costs and cost per gram.',
+    file: '.csv',
+  },
+  {
+    icon: 'PDF',
+    title: 'Print-Ready Quote Sheet',
+    description: 'A clean client quote and payment schedule you can print or attach to an email.',
+    file: '.pdf',
+  },
+  {
+    icon: 'PDF',
+    title: 'Quick-Start Card',
+    description: 'A one-page setup guide and formula cheat sheet to keep beside your mixer.',
+    file: 'PDF',
+  },
+];
+
+const guideSchemaFaqs = faqs.map((faq) => ({
+  '@type': 'Question',
+  name: faq.q,
+  acceptedAnswer: {
+    '@type': 'Answer',
+    text: faq.a,
+  },
+}));
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: siteConfig.brandName,
+    url: absoluteUrl('/'),
+    description: siteConfig.tagline,
+    publisher: {
+      '@type': 'Organization',
+      name: siteConfig.brandName,
+      logo: {
+        '@type': 'ImageObject',
+        url: absoluteUrl('/images/bakemargin-logo.png'),
+      },
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'BakeMargin Cake Cost Calculator',
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: 'Web browser',
+    url: absoluteUrl('/tools/cake-cost-calculator/'),
+    description:
+      'Free cake batch cost and margin calculator with ingredients, waste, packaging, labor, overhead and a suggested client quote.',
+    offers: {
+      '@type': 'Offer',
+      price: '0',
+      priceCurrency: 'USD',
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: guideSchemaFaqs,
+  },
+];
+---
+
+<BaseLayout
+  title="BakeMargin — Cake Costing Tools & Offline Spreadsheets for Home Bakers"
+  description="Price every cake with real numbers. Free cake cost calculator, pan scaler, tiered cake quote and delivery cost tools — plus a $9 offline Pro Cost & Quote Kit for home bakers."
+  jsonLd={jsonLd}
+>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow">Costing tools for home bakers</span>
+        <h1>Know your real cake cost. <em>Price with confidence.</em></h1>
+        <p class="hero-lead">
+          BakeMargin turns ingredient receipts, packaging, labor and delivery into
+          a clear client quote — so every cake you bake actually pays you for your
+          time.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn--primary btn--lg" href="#free-calculator">
+            Try Free Cost Calculator
+          </a>
+          <a
+            class="btn btn--ghost btn--lg"
+            href={checkoutHref}
+            data-track-cta="hero_pro_kit_cta"
+          >
+            Explore the ${siteConfig.productPriceUsd} Pro Kit
+          </a>
+        </div>
+        <div class="trust-row">
+          <span class="trust-item">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"></path></svg>
+            Free calculators, no sign-up
+          </span>
+          <span class="trust-item">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"></path></svg>
+            Built for real home kitchens
+          </span>
+          <span class="trust-item">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"></path></svg>
+            Pro Kit works offline
+          </span>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-media">
+          <span class="hero-chip">Made for cottage-food bakers</span>
+          <img
+            src={withBase('/images/bakemargin-hero.png')}
+            alt="Laptop showing BakeMargin costing dashboards on a marble counter beside a bowl of frosting and a brass spoon"
+            width="960"
+            height="844"
+            fetchpriority="high"
+          />
+        </div>
+        <div class="floating-badge" aria-label="Example margin of 60 percent on a 208 dollar 74 cent cake">
+          <span class="floating-badge__label">Real margin after costs</span>
+          <span class="floating-badge__value">60% <span>on a $208.74 cake</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Free calculator -->
+  <section class="section section--tight" id="free-calculator">
+    <div class="container">
+      <div class="section-head section-head--split">
+        <div>
+          <span class="eyebrow">Free calculator · No email required</span>
+          <h2>Price your next bake in 60 seconds.</h2>
+          <p>
+            Pick a preset, edit the numbers to match your kitchen, and watch your
+            true cost, break-even floor and suggested quote update instantly. When
+            it looks right, copy a ready-to-send client quote.
+          </p>
+        </div>
+        <a class="link-arrow" href={withBase('/tools/cake-cost-calculator/')}>
+          Open the full calculator page →
+        </a>
+      </div>
+
+      <CakeCostCalculator upgradeCtaId="home_calc_upgrade" />
+    </div>
+  </section>
+
+  <!-- Workbook preview -->
+  <section class="section section--cream">
+    <div class="container">
+      <div class="section-head section-head--center">
+        <span class="eyebrow eyebrow--sage">Inside the $9 Pro Kit</span>
+        <h2>See the workbook before you buy it.</h2>
+        <p>
+          Click through the four real worksheets. This is the same calm,
+          formula-linked structure you get in the Pro Cost &amp; Quote Kit —
+          built to be opened, understood and used on your next order.
+        </p>
+      </div>
+
+      <WorkbookPreview />
+    </div>
+  </section>
+
+  <!-- Before / after and deliverables -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head section-head--center">
+        <span class="eyebrow">A calmer way to run orders</span>
+        <h2>From “I hope this covers it” to numbers you trust.</h2>
+        <p>
+          Most home bakers do not have a pricing problem — they have a visibility
+          problem. BakeMargin puts every cost and every hour in one place before
+          you send the quote.
+        </p>
+      </div>
+
+      <div class="compare-grid">
+        <div class="compare-card compare-card--before">
+          <span class="compare-tag">Before BakeMargin</span>
+          <h3>Busy, underpriced, guessing.</h3>
+          <p>
+            You finish a beautiful cake, add up the receipts, multiply by three
+            and hope the rest works out. Then delivery, packaging and a second
+            trip to the shops quietly eat the difference.
+          </p>
+          <ul class="compare-list">
+            <li>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg>
+              <span>Ingredient-only math that leaves out labor and overhead.</span>
+            </li>
+            <li>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg>
+              <span>A fresh spreadsheet for every order, with formulas rebuilt each time.</span>
+            </li>
+            <li>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg>
+              <span>Delivery and packaging absorbed as a favor — then forgotten.</span>
+            </li>
+            <li>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg>
+              <span>No idea which month actually made money after all the costs.</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="compare-card compare-card--after">
+          <span class="compare-tag compare-tag--light">With BakeMargin</span>
+          <h3>Prepared, profitable, confident.</h3>
+          <p>
+            You open one workbook, choose the recipe, check your true cost and
+            turn it into a client quote with a deposit schedule. The numbers are
+            ready before the oven is.
+          </p>
+          <ul class="compare-list">
+            <li>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"></path></svg>
+              <span>Every batch costed with waste, packaging, labor and overhead.</span>
+            </li>
+            <li>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"></path></svg>
+              <span>Four linked worksheets that keep ingredient costs and quotes in sync.</span>
+            </li>
+            <li>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"></path></svg>
+              <span>Delivery, packaging and fragile handling priced as a clear add-on.</span>
+            </li>
+            <li>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"></path></svg>
+              <span>A monthly margin log that shows the profit you actually kept.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="deliverables-card">
+        <div class="deliverables-head">
+          <h3>What lands in your inbox after checkout</h3>
+          <div class="deliverables-badges">
+            <span>0 monthly fees</span>
+            <span>Offline-ready</span>
+            <span>Lifetime access</span>
+          </div>
+        </div>
+        <div class="deliverables-grid">
+          {deliverables.map((item) => (
+            <div class="deliverable">
+              <span class="deliverable__icon">{item.icon}</span>
+              <h4>{item.title}</h4>
+              <p>{item.description}</p>
+              <span class="deliverable__file">{item.file}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Free tools matrix -->
+  <section class="section section--white" id="free-tools">
+    <div class="container">
+      <div class="section-head section-head--split">
+        <div>
+          <span class="eyebrow">4 free micro-tools</span>
+          <h2>Real answers for the questions that come up before every bake.</h2>
+          <p>
+            No sign-up, no watermark and no paywall. Use each tool on your phone
+            or laptop, then come back whenever a new order lands.
+          </p>
+        </div>
+        <a class="link-arrow" href={withBase('/guides/')}>
+          Read the baking business guides →
+        </a>
+      </div>
+
+      <div class="tool-matrix">
+        {tools.map((tool) => (
+          <a class="tool-tile" href={tool.href}>
+            <span class="tool-tile__icon" aria-hidden="true">
+              {tool.icon === 'calculator' && (
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="3"></rect><path d="M8 7h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 18h4"></path></svg>
+              )}
+              {tool.icon === 'scaling' && (
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16M4 16h16"></path><path d="M7 5 4 8l3 3M17 13l3 3-3 3"></path></svg>
+              )}
+              {tool.icon === 'tiers' && (
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20h14M7 16h10M9 12h6M12 4v8"></path><path d="M12 4c1.7 0 3 1.1 3 2.5S13.7 9 12 9"></path></svg>
+              )}
+              {tool.icon === 'delivery' && (
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"></path><circle cx="7" cy="18" r="2"></circle><circle cx="17.5" cy="18" r="2"></circle></svg>
+              )}
+            </span>
+            <h3>{tool.title}</h3>
+            <p>{tool.description}</p>
+            <span class="tool-tile__link">{tool.cta} →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing + FAQ -->
+  <section class="section" id="pricing">
+    <div class="container">
+      <div class="section-head section-head--center">
+        <span class="eyebrow">Simple pricing</span>
+        <h2>One small purchase. A calmer way to quote.</h2>
+        <p>
+          Start with the free calculators. When you are ready to stop rebuilding
+          spreadsheets, the Pro Kit is $9 once — and it is yours to keep.
+        </p>
+      </div>
+
+      <div class="pricing-wrap">
+        <div class="pricing-card">
+          <span class="eyebrow eyebrow--light">BakeMargin Pro Cost &amp; Quote Kit</span>
+          <h3>Everything you need to price, quote and track.</h3>
+          <p>
+            A complete offline costing system for home bakers: ingredient costs,
+            pan scaling, client quotes, deposits and a monthly margin view.
+          </p>
+          <div class="pricing-price">
+            <strong>${siteConfig.productPriceUsd}</strong>
+            <span>USD<br />one-time</span>
+          </div>
+          <p class="pricing-note">No subscription. No per-order fees. Works offline.</p>
+
+          <ul class="pricing-features">
+            <li>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"></path></svg>
+              4-tab Pro Cost &amp; Quote Workbook (.xlsx)
+            </li>
+            <li>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"></path></svg>
+              60+ ingredient starter library (.csv) with editable costs
+            </li>
+            <li>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"></path></svg>
+              Client Quote Sheet with 50% deposit and balance tracker
+            </li>
+            <li>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"></path></svg>
+              Monthly Margin Log with automatic profit and margin view
+            </li>
+            <li>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"></path></svg>
+              Print-ready Quote Sheet + one-page PDF Quick-Start Card
+            </li>
+            <li>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"></path></svg>
+              Lifetime access, offline use and no monthly fees
+            </li>
+          </ul>
+
+          <a
+            class="btn btn--primary btn--lg btn--block"
+            href={checkoutHref}
+            data-track-cta="home_pricing_cta"
+          >
+            Get the Pro Kit — ${siteConfig.productPriceUsd}
+          </a>
+
+          <div class="pricing-guarantee">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v6c0 4.4 2.9 7.6 7 9 4.1-1.4 7-4.6 7-9V6l-7-3Z"></path><path d="m9 12 2 2 4-4"></path></svg>
+            <span>
+              14-day money-back guarantee. If the kit does not fit your workflow,
+              email us within 14 days. <a href={withBase('/refund-policy/')}>Read the refund policy</a>.
+            </span>
+          </div>
+        </div>
+
+        <div class="pricing-side">
+          <div class="faq-card">
+            <div class="faq-card__head">
+              <span class="eyebrow">Buyer questions</span>
+              <h3>Everything buyers ask before grabbing the kit.</h3>
+            </div>
+
+            <div class="faq-list">
+              {faqs.map((faq, index) => (
+                <details class="faq-item" open={index === 0 ? true : undefined}>
+                  <summary>
+                    <span>{faq.q}</span>
+                    <span class="faq-plus" aria-hidden="true"></span>
+                  </summary>
+                  <div class="faq-answer">
+                    <p>{faq.a}</p>
+                  </div>
+                </details>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Latest guides -->
+  <section class="section section--cream">
+    <div class="container">
+      <div class="section-head section-head--split">
+        <div>
+          <span class="eyebrow eyebrow--sage">From the bake desk</span>
+          <h2>Practical guides for pricing, scaling and protecting your margin.</h2>
+          <p>
+            Deep, genuinely useful walkthroughs with real numbers, copyable steps
+            and the free tools to put them into practice.
+          </p>
+        </div>
+        <a class="link-arrow" href={withBase('/guides/')}>Browse all guides →</a>
+      </div>
+
+      {guides.length > 0 ? (
+        <div class="guide-grid">
+          {guides.map((guide) => (
+            <a class="guide-card" href={withBase(guidePath(guide))}>
+              <div class="guide-meta">
+                <span>{guide.data.category}</span>
+                <span>{formatGuideDate(guide.data.publishDate)}</span>
+                <span>{guide.data.readingTime}</span>
+              </div>
+              <h3>{guide.data.title}</h3>
+              <p>{guide.data.description}</p>
+              <span class="link-arrow">Read the guide →</span>
+            </a>
+          ))}
+        </div>
+      ) : (
+        <div class="callout">
+          <p>
+            New guides are on the way. In the meantime, try the free
+            <a href={withBase('/tools/cake-cost-calculator/')}>cake cost calculator</a>
+            or explore the <a href={withBase('/pro-kit/')}>Pro Cost &amp; Quote Kit</a>.
+          </p>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <StickyOffer />
+</BaseLayout>

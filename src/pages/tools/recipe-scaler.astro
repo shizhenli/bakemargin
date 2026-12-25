@@ -1,0 +1,387 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import RecipeScaler from '../../components/RecipeScaler.astro';
+import ProKitCTA from '../../components/ProKitCTA.astro';
+import { absoluteUrl, withBase } from '../../lib/site';
+
+const pageUrl = absoluteUrl('/tools/recipe-scaler/');
+
+const faqs = [
+  {
+    q: 'How do I scale a recipe from an 8-inch to a 10-inch round pan?',
+    a: 'Compare the base area, not the diameter. An 8-inch round pan is about 50.3 square inches and a 10-inch round pan is about 78.5 square inches. With the same number of layers, divide 78.5 by 50.3 to get a 1.56× multiplier. Multiply every ingredient by 1.56.',
+  },
+  {
+    q: 'Does the number of layers change the multiplier?',
+    a: 'Yes. Batter volume is pan area multiplied by the number of layers, assuming each layer has the same depth. Going from two layers to three layers in the same pan size needs 1.5× the batter, even though the pan has not changed.',
+  },
+  {
+    q: 'Should I change the oven temperature when I scale a cake?',
+    a: 'Usually keep the same temperature and adjust timing. If the batter is much deeper than the original, baking at a slightly lower temperature for longer can help the center cook evenly. The calculator suggests a time range, but always check with a skewer and start testing a few minutes early.',
+  },
+  {
+    q: 'How do I convert a square pan to a round pan?',
+    a: 'Find the square pan area by multiplying side by side, then choose a round pan with a similar area. For example, an 8-inch square pan is 64 square inches; the matching round diameter is about 9 inches because a 9-inch round pan is roughly 63.6 square inches.',
+  },
+  {
+    q: 'Can I use this calculator for bread or cookies?',
+    a: 'It is designed for cake layers, cupcakes, brownies and quick breads where batter volume scales with pan area. Bread depends on fermentation, shaping and dough strength, while cookies spread differently on the tray. Use a recipe written for those formats or adjust with a baking test.',
+  },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'BakeMargin Pan Converter & Recipe Scaler',
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: 'Web browser',
+    url: pageUrl,
+    description:
+      'Free cake pan conversion and recipe scaling calculator. Convert round, square and rectangular pans by area and layer count, with scaled grams and bake-time guidance.',
+    isAccessibleForFree: true,
+    offers: {
+      '@type': 'Offer',
+      price: '0',
+      priceCurrency: 'USD',
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((faq) => ({
+      '@type': 'Question',
+      name: faq.q,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: faq.a,
+      },
+    })),
+  },
+];
+---
+
+<BaseLayout
+  title="Cake Pan Converter & Recipe Scaler — Exact Batter Multiplier | BakeMargin"
+  description="Free cake pan conversion calculator. Convert round, square or rectangular pans and layer counts, scale every ingredient in grams, and get a bake temperature and time reminder."
+  jsonLd={jsonLd}
+>
+  <section class="page-hero">
+    <div class="container">
+      <div class="page-hero__inner">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href={withBase('/')}>Home</a>
+          <span class="breadcrumb__sep" aria-hidden="true">/</span>
+          <a href={withBase('/#free-tools')}>Free tools</a>
+          <span class="breadcrumb__sep" aria-hidden="true">/</span>
+          <span aria-current="page">Pan &amp; Recipe Scaler</span>
+        </nav>
+        <span class="eyebrow">Free baker tool</span>
+        <h1>Cake Pan Converter &amp; Recipe Scaler</h1>
+        <p>
+          Change pan shape, size or layer count without guessing. Get an exact
+          batter multiplier, scaled grams for every ingredient and a practical
+          oven temperature and time reminder.
+        </p>
+        <div class="page-hero__meta">
+          <span class="meta-pill">Exact area math</span>
+          <span class="meta-pill">Gram-by-gram scaling</span>
+          <span class="meta-pill meta-pill--warm">Bake-time guidance</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight tool-section">
+    <div class="container">
+      <RecipeScaler upgradeCtaId="tool_recipe_upgrade" />
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="container--narrow">
+      <div class="prose prose--wide">
+        <h2>Why pan size math matters: area, not diameter</h2>
+        <p>
+          An 8-inch round pan and a 10-inch round pan look like a small jump on a
+          shelf. In reality, the 10-inch pan holds <strong>56% more batter</strong>
+          at the same depth. Diameter grows by 25%, but area grows with the square
+          of the radius, so a small change in width becomes a large change in
+          volume.
+        </p>
+        <p>
+          That is why “just add a little more batter” often produces a thin,
+          dry cake — and why a recipe meant for three 8-inch layers can overflow
+          a deep 10-inch pan. The reliable method is to compare pan area and then
+          multiply by the number of layers.
+        </p>
+
+        <h2>Pan area cheat sheet</h2>
+        <p>
+          These are the inside measurements you should use. Measure across the
+          top inside edge of the pan, not the outside rim.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Pan</th>
+                <th scope="col">Shape</th>
+                <th scope="col">Base area</th>
+                <th scope="col">Typical use</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>6 in</td>
+                <td>Round</td>
+                <td>28.3 sq in</td>
+                <td>Small top tier or smash cake</td>
+              </tr>
+              <tr>
+                <td>8 in</td>
+                <td>Round</td>
+                <td>50.3 sq in</td>
+                <td>Classic two- or three-layer cake</td>
+              </tr>
+              <tr>
+                <td>9 in</td>
+                <td>Round</td>
+                <td>63.6 sq in</td>
+                <td>Everyday layer cake</td>
+              </tr>
+              <tr>
+                <td>10 in</td>
+                <td>Round</td>
+                <td>78.5 sq in</td>
+                <td>Celebration cake or cake base tier</td>
+              </tr>
+              <tr>
+                <td>12 in</td>
+                <td>Round</td>
+                <td>113.1 sq in</td>
+                <td>Large party or wedding bottom tier</td>
+              </tr>
+              <tr>
+                <td>8 in</td>
+                <td>Square</td>
+                <td>64.0 sq in</td>
+                <td>Sheet-style layers and brownies</td>
+              </tr>
+              <tr>
+                <td>9 × 13 in</td>
+                <td>Rectangular</td>
+                <td>117.0 sq in</td>
+                <td>Family sheet cake</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>The batter scaling formula</h2>
+        <div class="formula-grid">
+          <div class="formula-box">
+            <span class="formula-box__label">1 · Base area</span>
+            <code>Round: π × (diameter ÷ 2)²<br />Square: side × side<br />Rectangular: width × length</code>
+            <p>Use inside pan dimensions in inches and keep every number in the same unit.</p>
+          </div>
+          <div class="formula-box">
+            <span class="formula-box__label">2 · Batter volume</span>
+            <code>Pan base area × Number of layers</code>
+            <p>This assumes each layer is baked to the same depth as your original recipe.</p>
+          </div>
+          <div class="formula-box">
+            <span class="formula-box__label">3 · Multiplier</span>
+            <code>Target batter volume ÷ Original batter volume</code>
+            <p>Multiply each ingredient in grams by this number to get the new batch.</p>
+          </div>
+          <div class="formula-box">
+            <span class="formula-box__label">4 · Sanity check</span>
+            <code>Scaled total batter weight</code>
+            <p>A heavier batter may need a deeper pan, a slower bake or two pans.</p>
+          </div>
+        </div>
+
+        <h2>Worked pan conversion examples</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Original</th>
+                <th scope="col">Target</th>
+                <th scope="col">Multiplier</th>
+                <th scope="col">What it means</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>8 in round × 3</td>
+                <td>10 in round × 3</td>
+                <td>1.56×</td>
+                <td>About 56% more batter for the larger layers.</td>
+              </tr>
+              <tr>
+                <td>8 in square × 2</td>
+                <td>9 in round × 3</td>
+                <td>1.49×</td>
+                <td>Three smaller round layers need roughly half again as much batter.</td>
+              </tr>
+              <tr>
+                <td>9 × 13 sheet × 2</td>
+                <td>10 in round × 3</td>
+                <td>1.01×</td>
+                <td>The two pan shapes hold almost the same total volume.</td>
+              </tr>
+              <tr>
+                <td>6 in round × 3</td>
+                <td>8 in round × 3</td>
+                <td>1.78×</td>
+                <td>A classic top tier to middle tier jump.</td>
+              </tr>
+              <tr>
+                <td>8 in round × 2</td>
+                <td>10 in round × 3</td>
+                <td>2.34×</td>
+                <td>Both a wider pan and an extra layer — more than double the batter.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Oven temperature and bake-time reminder</h2>
+        <p>
+          The calculator keeps your chosen temperature and estimates a time range
+          from the batter multiplier. That estimate is a starting point, not a
+          guarantee: every oven, pan material and batter depth behaves a little
+          differently.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Situation</th>
+                <th scope="col">Temperature</th>
+                <th scope="col">Timing check</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Same layer count, wider pan</td>
+                <td>Keep the original setting, often 350°F / 175°C</td>
+                <td>Start checking 3–5 minutes before the estimate; rotate once.</td>
+              </tr>
+              <tr>
+                <td>Deeper batter in one pan</td>
+                <td>Consider 325°F / 165°C for even baking</td>
+                <td>Add time in 5-minute steps and test the center with a skewer.</td>
+              </tr>
+              <tr>
+                <td>More layers, baked separately</td>
+                <td>Keep the original setting</td>
+                <td>Use the same per-layer time as the original recipe.</td>
+              </tr>
+              <tr>
+                <td>Smaller batch or fewer layers</td>
+                <td>Keep the original setting</td>
+                <td>Start at the low end of the range; thin layers dry out quickly.</td>
+              </tr>
+              <tr>
+                <td>Two or more pans in the oven</td>
+                <td>Keep the original setting, reduce if browning fast</td>
+                <td>Rotate pans halfway and add 5–10 minutes if needed.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout">
+          <span class="callout__title">Pan capacity check</span>
+          <p>
+            Never fill a cake pan more than about two-thirds full. If the scaled
+            batter is too much for one pan, divide it between two pans or add a
+            baking core. A cake that climbs over the rim can brown on the outside
+            while staying raw in the middle.
+          </p>
+        </div>
+
+        <h2>How to scale a recipe step by step</h2>
+        <ol>
+          <li>
+            <strong>Measure the inside of both pans.</strong> For round pans use
+            diameter; for square pans use one side; for rectangles use width and
+            length. Write the numbers down instead of estimating.
+          </li>
+          <li>
+            <strong>Calculate each pan’s base area.</strong> Use the formulas above
+            or the calculator at the top of this page.
+          </li>
+          <li>
+            <strong>Multiply by the layer count.</strong> A three-layer 8-inch cake
+            uses 1.5 times the batter of a two-layer 8-inch cake in the same pan.
+          </li>
+          <li>
+            <strong>Divide target volume by original volume.</strong> The result is
+            your batter multiplier. Keep two decimal places for accuracy.
+          </li>
+          <li>
+            <strong>Scale every ingredient in grams.</strong> Use a digital scale.
+            Weighing avoids the density differences between cups of flour, cocoa
+            and powdered sugar.
+          </li>
+          <li>
+            <strong>Check total batter weight and pan fill.</strong> If the batter
+            is close to the rim, split it across extra pans and adjust the bake
+            time for shallower layers.
+          </li>
+        </ol>
+
+        <h2>Common pan conversion mistakes</h2>
+        <p>
+          <strong>Scaling by diameter alone</strong> is the most common error. A
+          10-inch pan is not 25% bigger than an 8-inch pan; it is about 56% bigger
+          in area. <strong>Forgetting layer count</strong> is the second: three
+          layers in the same pan need 50% more batter than two. <strong>Using
+          outside measurements</strong> adds an inch or more of phantom batter.
+          And <strong>assuming the same bake time</strong> for a much deeper cake
+          usually leads to a burnt edge and a raw center.
+        </p>
+        <p>
+          Once you have scaled the batch, take the next step and price it properly
+          with the free
+          <a href={withBase('/tools/cake-cost-calculator/')}>cake cost calculator</a>.
+          If you scale recipes often, the
+          <a href={withBase('/guides/cake-pan-conversion-and-batter-scaling-guide/')}>pan conversion and batter scaling guide</a>
+          walks through the math in more detail, and the
+          <a href={withBase('/pro-kit/')}>BakeMargin Pro Kit</a> keeps a reusable
+          scaler beside your ingredient costs and client quotes.
+        </p>
+
+        <div class="faq-card">
+          <div class="faq-card__head">
+            <span class="eyebrow">Pan scaling FAQ</span>
+            <h2>Frequently asked questions</h2>
+          </div>
+          <div class="faq-list">
+            {faqs.map((faq, index) => (
+              <details class="faq-item" open={index === 0 ? true : undefined}>
+                <summary>
+                  <span>{faq.q}</span>
+                  <span class="faq-plus" aria-hidden="true"></span>
+                </summary>
+                <div class="faq-answer">
+                  <p>{faq.a}</p>
+                </div>
+              </details>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <ProKitCTA
+    ctaId="tool_recipe_pro_kit"
+    eyebrow="Scale once, reuse forever"
+    title="Keep every pan conversion beside your recipe costs."
+    description="The BakeMargin Pro Cost & Quote Kit includes a reusable pan scaler, ingredient library and client quote sheet so a new pan size updates the whole order."
+  />
+</BaseLayout>

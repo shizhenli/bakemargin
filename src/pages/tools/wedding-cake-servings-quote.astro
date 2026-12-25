@@ -1,0 +1,351 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import WeddingServingsQuote from '../../components/WeddingServingsQuote.astro';
+import ProKitCTA from '../../components/ProKitCTA.astro';
+import { absoluteUrl, withBase } from '../../lib/site';
+
+const pageUrl = absoluteUrl('/tools/wedding-cake-servings-quote/');
+
+const faqs = [
+  {
+    q: 'How many servings are in a 3-tier wedding cake?',
+    a: 'Using a 10-inch, 8-inch and 6-inch round lineup, the chart gives 20 + 14 + 8 = 42 wedding servings at 1 × 2 inch slices, or 30 + 20 + 12 = 62 party servings at 2 × 2 inch slices. Square tiers yield more servings, and a taller tier or generous cut can change the count, so confirm the slice size with your client.',
+  },
+  {
+    q: 'Should I quote a tiered cake per serving or as one total price?',
+    a: 'Use servings as the math underneath, then present one clear total to the client. Per-serving pricing makes it easy to compare your work and scale up or down. The complexity multiplier and any delivery add-on are applied before you send the final total.',
+  },
+  {
+    q: 'Is a 50% deposit normal for a wedding cake?',
+    a: 'A 50% deposit is a common home-bakery practice because wedding cakes reserve a date, require planning and often involve non-refundable materials. Pair it with a clear written agreement covering the design, serving count, delivery time, balance due date and cancellation terms. Check the rules that apply in your area.',
+  },
+  {
+    q: 'How much should decoration complexity add to the price?',
+    a: 'A simple buttercream finish is the baseline of 1.00×. Piped florals and textured buttercream often sit around 1.15×, fondant with fresh florals around 1.30×, and sculpted or custom topper work around 1.55×. Use a consistent factor that reflects the extra hours, materials and handling risk in your own kitchen.',
+  },
+  {
+    q: 'Does this calculator include delivery and setup?',
+    a: 'No. It prices the cake and its decoration only. Delivery, tolls, parking, setup time and fragile-tier handling should be a separate line so you can see whether that part of the order is profitable. Use the free delivery and packaging calculator to build that add-on.',
+  },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'BakeMargin Wedding Cake Servings & Quote Calculator',
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: 'Web browser',
+    url: pageUrl,
+    description:
+      'Free tiered cake quote calculator for home bakers. Build a 2–4 tier lineup, calculate wedding or party servings, apply a decoration complexity factor, and split the 50% deposit and balance.',
+    isAccessibleForFree: true,
+    offers: {
+      '@type': 'Offer',
+      price: '0',
+      priceCurrency: 'USD',
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((faq) => ({
+      '@type': 'Question',
+      name: faq.q,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: faq.a,
+      },
+    })),
+  },
+];
+---
+
+<BaseLayout
+  title="Wedding Cake Servings & Quote Calculator — 2–4 Tiers | BakeMargin"
+  description="Free tiered cake quote calculator. Build a 2–4 tier round or square lineup, count wedding or party servings, apply decoration complexity and split the 50% deposit."
+  jsonLd={jsonLd}
+>
+  <section class="page-hero">
+    <div class="container">
+      <div class="page-hero__inner">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href={withBase('/')}>Home</a>
+          <span class="breadcrumb__sep" aria-hidden="true">/</span>
+          <a href={withBase('/#free-tools')}>Free tools</a>
+          <span class="breadcrumb__sep" aria-hidden="true">/</span>
+          <span aria-current="page">Wedding Cake Quote</span>
+        </nav>
+        <span class="eyebrow">Free baker tool</span>
+        <h1>Wedding &amp; Tiered Cake Servings Quote</h1>
+        <p>
+          Build a 2–4 tier cake lineup, turn layer sizes into a real serving
+          count, apply a decoration complexity factor and see the 50% deposit and
+          balance before you send the quote.
+        </p>
+        <div class="page-hero__meta">
+          <span class="meta-pill">2–4 tiers</span>
+          <span class="meta-pill">Wedding &amp; party cuts</span>
+          <span class="meta-pill meta-pill--warm">Deposit breakdown</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight tool-section">
+    <div class="container">
+      <WeddingServingsQuote upgradeCtaId="tool_wedding_upgrade" />
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="container--narrow">
+      <div class="prose prose--wide">
+        <h2>How tiered cake serving counts work</h2>
+        <p>
+          A tiered cake is sold by the slice, but the slice size changes the
+          total fast. At a wedding, servers often cut <strong>1 × 2 inch</strong>
+          pieces so guests can try cake without wasting a plate. At a birthday or
+          office party, a <strong>2 × 2 inch</strong> piece is more generous and
+          familiar. Same cake, very different serving count.
+        </p>
+        <p>
+          The chart below assumes 4-inch-tall tiers with a standard buttercream
+          finish. Taller tiers add volume, while heavy fondant, large sugar
+          flowers or a wide cake topper can reduce the usable slices. Always tell
+          the client which cut style your quote is based on.
+        </p>
+
+        <h2>Round and square cake serving chart</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Tier size</th>
+                <th scope="col">Round · party cut</th>
+                <th scope="col">Round · wedding cut</th>
+                <th scope="col">Square · party cut</th>
+                <th scope="col">Square · wedding cut</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>6 in</td>
+                <td>12</td>
+                <td>8</td>
+                <td>18</td>
+                <td>12</td>
+              </tr>
+              <tr>
+                <td>8 in</td>
+                <td>20</td>
+                <td>14</td>
+                <td>28</td>
+                <td>20</td>
+              </tr>
+              <tr>
+                <td>9 in</td>
+                <td>24</td>
+                <td>16</td>
+                <td>36</td>
+                <td>24</td>
+              </tr>
+              <tr>
+                <td>10 in</td>
+                <td>30</td>
+                <td>20</td>
+                <td>42</td>
+                <td>30</td>
+              </tr>
+              <tr>
+                <td>12 in</td>
+                <td>44</td>
+                <td>30</td>
+                <td>60</td>
+                <td>48</td>
+              </tr>
+              <tr>
+                <td>14 in</td>
+                <td>58</td>
+                <td>40</td>
+                <td>80</td>
+                <td>60</td>
+              </tr>
+              <tr>
+                <td>16 in</td>
+                <td>76</td>
+                <td>50</td>
+                <td>100</td>
+                <td>80</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Add the servings from every tier. A three-tier round cake in 10, 8 and
+          6-inch sizes gives 42 wedding servings or 62 party servings. A square
+          lineup of the same sizes gives 62 wedding servings or 88 party servings.
+        </p>
+
+        <h2>How to price a tiered cake</h2>
+        <div class="formula-grid">
+          <div class="formula-box">
+            <span class="formula-box__label">1 · Total servings</span>
+            <code>Sum each tier at the chosen cut style</code>
+            <p>Use the same cutting standard for every tier so the quote is consistent.</p>
+          </div>
+          <div class="formula-box">
+            <span class="formula-box__label">2 · Base price range</span>
+            <code>Total servings × Your low and high price per serving</code>
+            <p>Your range should already cover ingredients, packaging, labor and overhead.</p>
+          </div>
+          <div class="formula-box">
+            <span class="formula-box__label">3 · Decoration factor</span>
+            <code>Base price range × Complexity multiplier</code>
+            <p>This covers extra finishing hours, materials and handling risk.</p>
+          </div>
+          <div class="formula-box">
+            <span class="formula-box__label">4 · Deposit &amp; balance</span>
+            <code>Deposit = 50% of the chosen quote<br />Balance = the remaining 50%</code>
+            <p>Choose one firm total inside the range before sending the agreement.</p>
+          </div>
+        </div>
+        <p>
+          The calculator shows a range because most bakers have a low-to-high
+          per-serving band rather than one fixed number. Once you pick the exact
+          quote inside that range, the deposit is simply half of that figure and
+          the balance is the other half. For example, a three-tier round cake with
+          42 servings at $7–$10 per serving and a 1.15× piped-floral factor lands
+          at <strong>$338.10–$483.00</strong>, with a deposit of
+          <strong>$169.05–$241.50</strong>.
+        </p>
+
+        <h2>Decoration complexity multipliers</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Finish level</th>
+                <th scope="col">Factor</th>
+                <th scope="col">What it should cover</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Clean buttercream finish</td>
+                <td>1.00×</td>
+                <td>Smoothed or lightly textured frosting, simple palette-knife edges and a basic topper.</td>
+              </tr>
+              <tr>
+                <td>Piped florals &amp; texture</td>
+                <td>1.15×</td>
+                <td>Piped rosettes or ruffles, extra piping time, color mixing and additional practice or test pieces.</td>
+              </tr>
+              <tr>
+                <td>Fondant + fresh florals</td>
+                <td>1.30×</td>
+                <td>Fondant covering, paneling or folds, food-safe flower prep and more careful delivery handling.</td>
+              </tr>
+              <tr>
+                <td>Sculpted or custom work</td>
+                <td>1.55×</td>
+                <td>Carved elements, custom toppers, hand-painted details or a design that needs a structural support plan.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          These factors are a starting framework, not a rule imposed from outside.
+          Track your own hours for two or three cakes at each finish level and
+          adjust the multiplier until it matches your real labor.
+        </p>
+
+        <h2>How to present the deposit and balance</h2>
+        <ol>
+          <li>
+            <strong>Put the total and the cut style in writing.</strong> “Total
+            $410.00 for 42 wedding servings” is clearer than “three-tier cake,
+            10/8/6, buttercream.” State that the serving count assumes 1 × 2 inch
+            slices.
+          </li>
+          <li>
+            <strong>Ask for 50% to reserve the date.</strong> Explain what the
+            deposit locks in: the date, the design consultation and the initial
+            supply order.
+          </li>
+          <li>
+            <strong>Set a clear balance deadline.</strong> Seven days before
+            pickup or delivery is common and gives you time to confirm final
+            details without chasing payment on the wedding morning.
+          </li>
+          <li>
+            <strong>List what is not included.</strong> Delivery, setup, cake
+            stand rental, extra servings, tax and last-minute design changes
+            should each have a clear price or a written assumption.
+          </li>
+          <li>
+            <strong>Keep a simple track of deposits.</strong> The free quote
+            calculator shows the split, and the Pro Kit’s Client Quote Sheet keeps
+            the deposit and balance visible for every order.
+          </li>
+        </ol>
+
+        <div class="callout">
+          <span class="callout__title">A simple client script</span>
+          <p>
+            “Your three-tier cake serves about 42 wedding guests at 1 × 2 inch
+            slices. The quote is $410.00, which includes ingredients, packaging,
+            labor and the piped floral finish. A 50% deposit of $205.00 reserves
+            your date, and the remaining $205.00 is due seven days before
+            delivery.”
+          </p>
+        </div>
+
+        <h2>What this calculator does not decide</h2>
+        <p>
+          The number on the screen is a quoting aid, not a market rule. Local
+          demand, your portfolio, ingredient quality, venue rules and the client’s
+          expectations all affect what you can charge. The tool also does not
+          include delivery, tolls, parking, setup time or stand rental. Add those
+          with the
+          <a href={withBase('/tools/delivery-packaging-cost/')}>delivery and packaging calculator</a>,
+          and check that the cake price itself covers your real cost with the
+          <a href={withBase('/tools/cake-cost-calculator/')}>cake cost calculator</a>.
+        </p>
+        <p>
+          If you want the complete workflow — from ingredient cost to quote,
+          deposit and monthly margin — the
+          <a href={withBase('/pro-kit/')}>BakeMargin Pro Cost &amp; Quote Kit</a>
+          keeps those worksheets together in one offline file.
+        </p>
+
+        <div class="faq-card">
+          <div class="faq-card__head">
+            <span class="eyebrow">Tiered cake FAQ</span>
+            <h2>Frequently asked questions</h2>
+          </div>
+          <div class="faq-list">
+            {faqs.map((faq, index) => (
+              <details class="faq-item" open={index === 0 ? true : undefined}>
+                <summary>
+                  <span>{faq.q}</span>
+                  <span class="faq-plus" aria-hidden="true"></span>
+                </summary>
+                <div class="faq-answer">
+                  <p>{faq.a}</p>
+                </div>
+              </details>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <ProKitCTA
+    ctaId="tool_wedding_pro_kit"
+    eyebrow="Book the date with confidence"
+    title="Keep every tier, serving count and deposit in one place."
+    description="The BakeMargin Pro Cost & Quote Kit includes a client quote sheet, deposit tracker and monthly margin log so wedding orders stay organized from first message to final payment."
+  />
+</BaseLayout>

@@ -1,0 +1,409 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CakeCostCalculator from '../../components/CakeCostCalculator.astro';
+import ProKitCTA from '../../components/ProKitCTA.astro';
+import { absoluteUrl, withBase } from '../../lib/site';
+
+const pageUrl = absoluteUrl('/tools/cake-cost-calculator/');
+
+const faqs = [
+  {
+    q: 'Should I include my own labor in a cake quote?',
+    a: 'Yes. Your time is the largest hidden cost in most home-bakery orders. Even if you would be baking anyway, paid orders compete with family time, testing and admin. Setting an hourly rate makes it clear whether a design is worth taking on.',
+  },
+  {
+    q: 'What waste buffer should I use?',
+    a: 'Most home bakers land between 5% and 10%. Use 5% for simple recipes you make often, and 8–10% for leveled layer cakes, filled cupcakes, intricate piping or recipes with expensive ingredients. Track a few batches to see how much trim, spill and taste-testing actually costs you.',
+  },
+  {
+    q: 'Is multiplying my cost by three the same as a 60% margin?',
+    a: 'No. A 3× markup gives a 66.7% margin on price, while a 2× markup gives 50%. A true 60% margin means price equals cost divided by 0.40, which is a 2.5× markup. The calculator uses margin on price so your quoted percentage matches the money you keep.',
+  },
+  {
+    q: 'Should delivery and packaging be inside the cake price?',
+    a: 'Separating them is usually clearer for both sides. The client sees the cake price and the delivery or packaging add-on, and you can see whether the add-on actually covers your mileage, time and materials. Use the dedicated delivery and packaging calculator to price that line.',
+  },
+  {
+    q: 'How should I structure a deposit?',
+    a: 'A common home-bakery structure is a 50% deposit to confirm the date and order details, with the remaining balance due about seven days before pickup or delivery. Put the terms in writing and check the consumer and payment rules that apply where you live.',
+  },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'BakeMargin Cake Cost Calculator',
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: 'Web browser',
+    url: pageUrl,
+    description:
+      'Free interactive cake cost calculator for home bakers. Add ingredients, waste, packaging, labor, overhead and target margin to get a suggested client quote.',
+    isAccessibleForFree: true,
+    offers: {
+      '@type': 'Offer',
+      price: '0',
+      priceCurrency: 'USD',
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((faq) => ({
+      '@type': 'Question',
+      name: faq.q,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: faq.a,
+      },
+    })),
+  },
+];
+---
+
+<BaseLayout
+  title="Cake Cost Calculator — Real Cost, Margin & Client Quote | BakeMargin"
+  description="Free cake cost calculator for home bakers. Add ingredients, waste, packaging, labor and overhead, set your margin, and copy a ready-to-send client quote."
+  jsonLd={jsonLd}
+>
+  <section class="page-hero">
+    <div class="container">
+      <div class="page-hero__inner">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href={withBase('/')}>Home</a>
+          <span class="breadcrumb__sep" aria-hidden="true">/</span>
+          <a href={withBase('/#free-tools')}>Free tools</a>
+          <span class="breadcrumb__sep" aria-hidden="true">/</span>
+          <span aria-current="page">Cake Cost Calculator</span>
+        </nav>
+        <span class="eyebrow">Free baker tool</span>
+        <h1>Cake Cost Calculator</h1>
+        <p>
+          Find the true cost of a cake batch — including waste, packaging, labor
+          and overhead — then turn it into a margin-safe client quote you can
+          copy and send in seconds.
+        </p>
+        <div class="page-hero__meta">
+          <span class="meta-pill">No sign-up</span>
+          <span class="meta-pill">Instant quote</span>
+          <span class="meta-pill meta-pill--warm">Works on mobile</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight tool-section">
+    <div class="container">
+      <CakeCostCalculator upgradeCtaId="tool_cake_upgrade" />
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="container--narrow">
+      <div class="prose prose--wide">
+        <h2>Why ingredient-only cake pricing fails</h2>
+        <p>
+          Most home bakers start by adding up the flour, butter, eggs and
+          frosting, multiplying by three and calling it a price. That feels
+          careful, but it ignores the costs that decide whether a baking business
+          survives: the two hours you spent baking and finishing, the box and
+          ribbon, the electricity, the failed first batch, and the delivery drive
+          that took you away from the next order.
+        </p>
+        <p>
+          A <strong>margin-safe price</strong> starts from the full cost of
+          delivering the cake to the client, then adds the profit you want to
+          keep. The calculator above uses that order: cost first, price second,
+          profit last.
+        </p>
+
+        <h2>The four-part cake costing formula</h2>
+        <div class="formula-grid">
+          <div class="formula-box">
+            <span class="formula-box__label">1 · Ingredient line cost</span>
+            <code>Pack price ÷ Pack grams × Grams used</code>
+            <p>Works across flour, butter, eggs, cream, fillings and finishing fruit.</p>
+          </div>
+          <div class="formula-box">
+            <span class="formula-box__label">2 · True batch cost</span>
+            <code>Ingredients × (1 + waste %) + Packaging + Labor + Overhead</code>
+            <p>Waste covers trim, spill, testing and recipe development on a paid order.</p>
+          </div>
+          <div class="formula-box">
+            <span class="formula-box__label">3 · Margin-safe price</span>
+            <code>True batch cost ÷ (1 − Target margin %)</code>
+            <p>A 60% target margin divides by 0.40 — it is not the same as a 60% markup.</p>
+          </div>
+          <div class="formula-box">
+            <span class="formula-box__label">4 · Net profit</span>
+            <code>Suggested price − True batch cost</code>
+            <p>This is the money left to pay yourself beyond the labor already counted.</p>
+          </div>
+        </div>
+
+        <h2>Cake costing formula quick reference</h2>
+        <p>
+          Use this table as a cheat sheet when you want to check a number by hand
+          or rebuild the same logic in your own spreadsheet.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">What you need</th>
+                <th scope="col">Formula</th>
+                <th scope="col">Example</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Cost per gram</td>
+                <td>Pack price ÷ Pack grams</td>
+                <td>$8.50 ÷ 1,000 g = $0.0085/g</td>
+              </tr>
+              <tr>
+                <td>Ingredient line cost</td>
+                <td>Cost per gram × Batch grams</td>
+                <td>$0.0085 × 420 g = $3.57</td>
+              </tr>
+              <tr>
+                <td>Ingredients with waste</td>
+                <td>Ingredient subtotal × (1 + waste %)</td>
+                <td>$22.40 × 1.08 = $24.19</td>
+              </tr>
+              <tr>
+                <td>Labor cost</td>
+                <td>Hours × Hourly rate</td>
+                <td>2.5 hr × $22 = $55.00</td>
+              </tr>
+              <tr>
+                <td>True batch cost</td>
+                <td>Ingredients with waste + Packaging + Labor + Overhead</td>
+                <td>$24.19 + $2.80 + $55.00 + $1.50 = $83.49</td>
+              </tr>
+              <tr>
+                <td>Cost per serving</td>
+                <td>True batch cost ÷ Servings</td>
+                <td>$83.49 ÷ 12 = $6.96</td>
+              </tr>
+              <tr>
+                <td>Suggested client quote</td>
+                <td>True batch cost ÷ (1 − target margin)</td>
+                <td>$83.49 ÷ 0.40 = $208.74</td>
+              </tr>
+              <tr>
+                <td>Net profit</td>
+                <td>Suggested quote × 60%</td>
+                <td>$208.74 × 0.60 = $125.24</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Worked example: 8-inch three-layer custom cake</h2>
+        <p>
+          The default preset in the calculator costs a three-layer cake with
+          cream cheese frosting, fresh berries and a modest finishing buffer.
+          Here is how the $83.49 true cost is built from eight ingredient lines:
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Cost bucket</th>
+                <th scope="col">Calculation</th>
+                <th scope="col">Amount</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Ingredients</td>
+                <td>Eight weighed lines: flour, sugar, butter, eggs, cream, cream cheese, vanilla and salt, berries</td>
+                <td>$22.40</td>
+              </tr>
+              <tr>
+                <td>Waste buffer (8%)</td>
+                <td>$22.40 × 8%</td>
+                <td>$1.79</td>
+              </tr>
+              <tr>
+                <td>Packaging</td>
+                <td>Cake box, board and ribbon</td>
+                <td>$2.80</td>
+              </tr>
+              <tr>
+                <td>Labor</td>
+                <td>2.5 hours at $22 per hour</td>
+                <td>$55.00</td>
+              </tr>
+              <tr>
+                <td>Overhead</td>
+                <td>Utilities, admin and small kitchen consumables</td>
+                <td>$1.50</td>
+              </tr>
+              <tr>
+                <td>Total true cost</td>
+                <td>All of the above</td>
+                <td>$83.49</td>
+              </tr>
+              <tr>
+                <td>Suggested quote at 60% margin</td>
+                <td>$83.49 ÷ 0.40</td>
+                <td>$208.74</td>
+              </tr>
+              <tr>
+                <td>Net profit</td>
+                <td>$208.74 × 60%</td>
+                <td>$125.24</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          At 60% margin, labor is 66% of the true cost, ingredients are 29%,
+          packaging is about 3% and overhead is under 2%. That breakdown is
+          normal for a labor-heavy custom cake — and it is exactly why pricing
+          from ingredients alone leaves so little behind.
+        </p>
+
+        <h2>How to use the calculator without missing a cost</h2>
+        <ol>
+          <li>
+            <strong>Weigh ingredients in grams.</strong> Pack-price math only works
+            when pack size and usage share the same unit. A kitchen scale removes
+            cup-density guesswork and makes a $12 butter pack easy to divide.
+          </li>
+          <li>
+            <strong>Update pack prices when you shop.</strong> Ingredient costs move
+            quietly. Recheck your main staples every month, especially butter,
+            cream, eggs, chocolate and berries.
+          </li>
+          <li>
+            <strong>Match the waste buffer to the bake.</strong> A familiar sheet
+            cake needs less buffer than a carved novelty cake with leveled layers
+            and a fresh-fruit finish.
+          </li>
+          <li>
+            <strong>Pay yourself an hourly rate.</strong> Include shopping, baking,
+            cooling, filling, finishing, cleaning and messaging. If a cake takes
+            four hours from start to handoff, enter four hours.
+          </li>
+          <li>
+            <strong>Count packaging and overhead.</strong> Box, board, ribbon,
+            topper, cake cards and a small share of utilities all belong in the
+            cost before you decide on margin.
+          </li>
+          <li>
+            <strong>Check the per-serving price against your market.</strong> The
+            quote may be mathematically right but still high or low for your area.
+            Adjust the target margin or simplify the design, not your cost math.
+          </li>
+        </ol>
+
+        <h2>What target margin should a home baker use?</h2>
+        <p>
+          Margin is the share of the final price that remains after all costs.
+          Lower margins can win price-sensitive orders; higher margins need a
+          clearer story, stronger photos and a smoother client experience. The
+          same $83.49 cake produces very different quotes:
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Target margin</th>
+                <th scope="col">Suggested quote</th>
+                <th scope="col">Net profit</th>
+                <th scope="col">Best used when</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>50%</td>
+                <td>$166.99</td>
+                <td>$83.49</td>
+                <td>You are building repeat orders and want a lean entry price.</td>
+              </tr>
+              <tr>
+                <td>60%</td>
+                <td>$208.74</td>
+                <td>$125.24</td>
+                <td>A balanced default for custom layer cakes and weekly orders.</td>
+              </tr>
+              <tr>
+                <td>70%</td>
+                <td>$278.31</td>
+                <td>$194.82</td>
+                <td>Premium designs, rush work, high-demand dates or complex decorations.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Three pricing mistakes that quietly eat your margin</h2>
+        <h3>1. Confusing markup with margin</h3>
+        <p>
+          Doubling the cost of a cake gives you a 50% margin, not 60%. If you want
+          to keep 60% of the price, divide the full cost by 0.40. The calculator
+          handles this automatically, and the dashboard shows the realized margin
+          so there is no ambiguity.
+        </p>
+        <h3>2. Treating delivery as a favor</h3>
+        <p>
+          A wedding delivery can take two hours of driving, setup and waiting.
+          Price it separately with round-trip mileage, travel labor, packaging and
+          fragile-tier handling. The free
+          <a href={withBase('/tools/delivery-packaging-cost/')}>delivery and packaging calculator</a>
+          shows the real add-on fee instead of letting it disappear into your cake
+          margin.
+        </p>
+        <h3>3. Forgetting the cost of a changed design</h3>
+        <p>
+          A last-minute flavor change, a new topper or an extra tier adds both
+          ingredients and labor. Recalculate the quote before agreeing. A written
+          quote with a clear deposit protects your time and gives the client
+          confidence that you are running a real business.
+        </p>
+
+        <div class="callout callout--sage">
+          <span class="callout__title">Ready-to-copy quote skeleton</span>
+          <p>
+            <strong>Hi [Client name] —</strong> here is your quote for the
+            [cake description] serving [X]. The total is <strong>$[quote]</strong>
+            ($[per serving] per serving), including ingredients, packaging, labor
+            and overhead. A 50% deposit of $[deposit] confirms your date, with the
+            balance due seven days before pickup or delivery. The quote is valid
+            for 14 days. Want me to hold the date?
+          </p>
+        </div>
+
+        <div class="faq-card">
+          <div class="faq-card__head">
+            <span class="eyebrow">Cake pricing FAQ</span>
+            <h2>Frequently asked questions</h2>
+          </div>
+          <div class="faq-list">
+            {faqs.map((faq, index) => (
+              <details class="faq-item" open={index === 0 ? true : undefined}>
+                <summary>
+                  <span>{faq.q}</span>
+                  <span class="faq-plus" aria-hidden="true"></span>
+                </summary>
+                <div class="faq-answer">
+                  <p>{faq.a}</p>
+                </div>
+              </details>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <ProKitCTA
+    ctaId="tool_cake_pro_kit"
+    eyebrow="Ready for the whole system?"
+    title="Turn this calculator into your everyday quoting workflow."
+    description="The BakeMargin Pro Cost & Quote Kit keeps your ingredient costs, pan conversions, client quotes, deposits and monthly profit in one offline workbook."
+  />
+</BaseLayout>

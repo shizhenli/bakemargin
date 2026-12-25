@@ -1,0 +1,357 @@
+---
+import siteConfig from '../config/site.config.json';
+import { withBase } from '../lib/site';
+
+interface Props {
+  upgradeCtaId?: string;
+}
+
+const { upgradeCtaId = 'tool_delivery_upgrade' } = Astro.props;
+const proKitHref = withBase('/pro-kit/');
+const pricingGuideHref = withBase('/guides/custom-cake-pricing-formula-home-bakers/');
+const weddingToolHref = withBase('/tools/wedding-cake-servings-quote/');
+---
+
+<div class="calculator-card" id="delivery-cost-calculator" data-delivery-calculator>
+  <div class="calculator-top">
+    <div>
+      <span class="calculator-title">Delivery &amp; Packaging Cost Calculator</span>
+      <p class="calculator-sub">Turn mileage, travel time, packaging and fragile handling into one fair add-on fee.</p>
+    </div>
+    <div class="preset-row">
+      <span class="meta-pill meta-pill--warm">Round-trip mileage included</span>
+    </div>
+  </div>
+
+  <div class="calc-body">
+    <div class="calc-form">
+      <div class="tool-block">
+        <h3 class="tool-subhead">Drive time &amp; mileage</h3>
+        <div class="settings-grid">
+          <div class="field">
+            <label for="dp-miles">Round-trip miles <span>mi</span></label>
+            <input id="dp-miles" type="number" min="0" step="1" value="20" inputmode="decimal" />
+          </div>
+          <div class="field">
+            <label for="dp-mile-rate">Mileage rate <span>$ / mi</span></label>
+            <input id="dp-mile-rate" type="number" min="0" step="0.01" value="0.67" inputmode="decimal" />
+          </div>
+          <div class="field">
+            <label for="dp-hours">Travel time <span>hours</span></label>
+            <input id="dp-hours" type="number" min="0" step="0.25" value="0.75" inputmode="decimal" />
+          </div>
+          <div class="field">
+            <label for="dp-labor-rate">Travel labor rate <span>$ / hr</span></label>
+            <input id="dp-labor-rate" type="number" min="0" step="1" value="20" inputmode="decimal" />
+          </div>
+        </div>
+      </div>
+
+      <div class="tool-block">
+        <h3 class="tool-subhead">Packaging &amp; finishing</h3>
+        <div class="settings-grid">
+          <div class="field">
+            <label for="dp-box">Cake box &amp; board <span>$</span></label>
+            <input id="dp-box" type="number" min="0" step="0.01" value="3.20" inputmode="decimal" />
+          </div>
+          <div class="field">
+            <label for="dp-pad">Anti-slip pad <span>$</span></label>
+            <input id="dp-pad" type="number" min="0" step="0.01" value="0.80" inputmode="decimal" />
+          </div>
+          <div class="field">
+            <label for="dp-ice">Ice pack / gel pack <span>$</span></label>
+            <input id="dp-ice" type="number" min="0" step="0.01" value="0.90" inputmode="decimal" />
+          </div>
+          <div class="field">
+            <label for="dp-topper">Topper or plaque <span>$</span></label>
+            <input id="dp-topper" type="number" min="0" step="0.01" value="2.20" inputmode="decimal" />
+          </div>
+        </div>
+      </div>
+
+      <div class="tool-block">
+        <h3 class="tool-subhead">Fragile handling &amp; buffer</h3>
+        <div class="settings-grid">
+          <div class="field">
+            <label for="dp-tiers">Fragile tiers</label>
+            <select id="dp-tiers">
+              <option value="1">1 tier</option>
+              <option value="2" selected>2 tiers</option>
+              <option value="3">3 tiers</option>
+              <option value="4">4 tiers</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="dp-fragile">Handling per tier <span>$</span></label>
+            <input id="dp-fragile" type="number" min="0" step="0.5" value="5" inputmode="decimal" />
+          </div>
+          <div class="field field--full">
+            <label for="dp-buffer">Risk &amp; handling buffer <span>% of base costs</span></label>
+            <input id="dp-buffer" type="number" min="0" max="50" step="1" value="10" inputmode="decimal" />
+          </div>
+        </div>
+      </div>
+
+      <div class="calc-actions">
+        <button class="btn btn--primary" type="button" id="dp-calc">Calculate Add-On Fee</button>
+        <button class="btn btn--ghost" type="button" id="dp-reset">Reset example</button>
+      </div>
+      <p class="calc-note">
+        Mileage is counted as a round trip: outbound delivery plus the drive home.
+        The buffer covers minor temperature, traffic and handling risk — it is not
+        a substitute for careful packing.
+      </p>
+    </div>
+
+    <aside class="calc-result">
+      <div class="result-kicker">Delivery &amp; packaging add-on</div>
+
+      <div class="result-quote">
+        <p class="result-label">Recommended client add-on</p>
+        <p class="result-main">
+          <span class="currency">$</span><span id="dp-total">0.00</span>
+        </p>
+        <p class="result-sub" id="dp-sub">20 mi round trip · 2 fragile tiers · 10% buffer</p>
+      </div>
+
+      <div class="breakdown-list" id="dp-breakdown"></div>
+
+      <div class="result-metric result-metric--accent result-metric--wide">
+        <p class="result-metric__label">If you absorb it instead</p>
+        <p class="result-metric__value" id="dp-absorb">$0.00</p>
+        <p class="result-metric__sub">Comes straight out of your net profit on this order.</p>
+      </div>
+
+      <div class="upgrade-strip">
+        <div class="upgrade-strip__text">
+          <strong>Price delivery once and reuse it.</strong>
+          <span>
+            The Pro Kit includes a quote sheet and monthly margin log so add-ons
+            like delivery never quietly disappear from your profit.
+          </span>
+        </div>
+        <a
+          class="btn btn--light"
+          href={proKitHref}
+          data-track-cta={upgradeCtaId}
+        >
+          Explore the ${siteConfig.productPriceUsd} Pro Kit
+        </a>
+        <div class="upgrade-strip__links">
+          <a href={pricingGuideHref}>Read the pricing formula guide</a>
+          <a href={weddingToolHref}>Quoting a tiered cake? →</a>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <div class="toast" id="dp-toast" role="status" aria-live="polite"></div>
+  <noscript>
+    <p class="calc-note">
+      Enable JavaScript to calculate the add-on fee automatically. Every cost
+      line is listed in the guide below.
+    </p>
+  </noscript>
+</div>
+
+<script>
+  (function () {
+    var DEFAULTS = {
+      miles: 20,
+      mileRate: 0.67,
+      hours: 0.75,
+      laborRate: 20,
+      box: 3.2,
+      pad: 0.8,
+      ice: 0.9,
+      topper: 2.2,
+      tiers: 2,
+      fragile: 5,
+      buffer: 10
+    };
+
+    var root = document.querySelector('[data-delivery-calculator]');
+    if (!root) return;
+
+    var toastEl = root.querySelector('#dp-toast');
+    var breakdownEl = root.querySelector('#dp-breakdown');
+    if (!toastEl || !breakdownEl) return;
+
+    var toastTimer = null;
+
+    var currency = new Intl.NumberFormat('en-US', {
+      style: 'currency',
+      currency: 'USD',
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
+    });
+
+    var plainNumber = new Intl.NumberFormat('en-US', {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
+    });
+
+    function money(value) {
+      return currency.format(Number.isFinite(value) ? value : 0);
+    }
+
+    function clamp(value, min, max) {
+      return Math.min(max, Math.max(min, value));
+    }
+
+    function readNumber(selector, fallback) {
+      var input = root.querySelector(selector);
+      var parsed = parseFloat(input ? String(input.value) : '');
+      return Number.isFinite(parsed) ? parsed : fallback;
+    }
+
+    function setText(selector, value) {
+      var el = root.querySelector(selector);
+      if (el) el.textContent = value;
+    }
+
+    function setValue(selector, value) {
+      var input = root.querySelector(selector);
+      if (input) input.value = String(value);
+    }
+
+    function showToast(message) {
+      toastEl.textContent = message;
+      toastEl.classList.add('is-visible');
+      if (toastTimer) window.clearTimeout(toastTimer);
+      toastTimer = window.setTimeout(function () {
+        toastEl.classList.remove('is-visible');
+      }, 2600);
+    }
+
+    function calculate(track) {
+      var miles = Math.max(0, readNumber('#dp-miles', DEFAULTS.miles));
+      var mileRate = Math.max(0, readNumber('#dp-mile-rate', DEFAULTS.mileRate));
+      var hours = Math.max(0, readNumber('#dp-hours', DEFAULTS.hours));
+      var laborRate = Math.max(0, readNumber('#dp-labor-rate', DEFAULTS.laborRate));
+
+      var box = Math.max(0, readNumber('#dp-box', DEFAULTS.box));
+      var pad = Math.max(0, readNumber('#dp-pad', DEFAULTS.pad));
+      var ice = Math.max(0, readNumber('#dp-ice', DEFAULTS.ice));
+      var topper = Math.max(0, readNumber('#dp-topper', DEFAULTS.topper));
+
+      var tiers = clamp(Math.round(readNumber('#dp-tiers', DEFAULTS.tiers)), 1, 4);
+      var fragile = Math.max(0, readNumber('#dp-fragile', DEFAULTS.fragile));
+      var bufferPct = clamp(readNumber('#dp-buffer', DEFAULTS.buffer), 0, 50);
+
+      var mileageCost = miles * mileRate;
+      var travelLabor = hours * laborRate;
+      var packaging = box + pad + ice + topper;
+      var fragileCost = tiers * fragile;
+      var baseCost = mileageCost + travelLabor + packaging + fragileCost;
+      var bufferCost = baseCost * (bufferPct / 100);
+      var total = baseCost + bufferCost;
+
+      setText('#dp-total', plainNumber.format(total));
+      setText(
+        '#dp-sub',
+        miles.toFixed(0) + ' mi round trip · ' + tiers + ' fragile ' + (tiers === 1 ? 'tier' : 'tiers') + ' · ' + bufferPct.toFixed(0) + '% buffer'
+      );
+      setText('#dp-absorb', money(total));
+
+      var rows = [
+        {
+          label: 'Mileage',
+          detail: miles.toFixed(0) + ' mi × ' + money(mileRate),
+          value: mileageCost
+        },
+        {
+          label: 'Travel labor',
+          detail: hours.toFixed(2).replace(/\.00$/, '') + ' hr × ' + money(laborRate),
+          value: travelLabor
+        },
+        {
+          label: 'Packaging bundle',
+          detail: 'box, pad, ice pack & topper',
+          value: packaging
+        },
+        {
+          label: 'Fragile tier handling',
+          detail: tiers + ' × ' + money(fragile),
+          value: fragileCost
+        },
+        {
+          label: 'Risk & handling buffer',
+          detail: bufferPct.toFixed(0) + '% of base costs',
+          value: bufferCost
+        }
+      ];
+
+      breakdownEl.innerHTML =
+        rows.map(function (row) {
+          return (
+            '<div class="delivery-breakdown-row">' +
+            '<span>' + row.label + ' <small>(' + row.detail + ')</small></span>' +
+            '<strong>' + money(row.value) + '</strong>' +
+            '</div>'
+          );
+        }).join('') +
+        '<div class="delivery-breakdown-row delivery-breakdown-row--total">' +
+        '<span>Total recommended add-on</span>' +
+        '<strong>' + money(total) + '</strong>' +
+        '</div>';
+
+      if (track) {
+        window.trackBakeEvent?.('tool_calculate', {
+          tool: 'delivery-packaging-cost',
+          total_fee: Number(total.toFixed(2)),
+          round_trip_miles: miles,
+          fragile_tiers: tiers,
+          buffer_pct: bufferPct
+        });
+      }
+    }
+
+    function resetAll() {
+      setValue('#dp-miles', DEFAULTS.miles);
+      setValue('#dp-mile-rate', DEFAULTS.mileRate);
+      setValue('#dp-hours', DEFAULTS.hours);
+      setValue('#dp-labor-rate', DEFAULTS.laborRate);
+      setValue('#dp-box', DEFAULTS.box);
+      setValue('#dp-pad', DEFAULTS.pad);
+      setValue('#dp-ice', DEFAULTS.ice);
+      setValue('#dp-topper', DEFAULTS.topper);
+      setValue('#dp-tiers', DEFAULTS.tiers);
+      setValue('#dp-fragile', DEFAULTS.fragile);
+      setValue('#dp-buffer', DEFAULTS.buffer);
+      calculate(false);
+    }
+
+    root.addEventListener('input', function (event) {
+      if (!(event.target instanceof Element)) return;
+      if (event.target.closest('.calc-form .settings-grid')) {
+        calculate(false);
+      }
+    });
+
+    root.addEventListener('change', function (event) {
+      if (!(event.target instanceof Element)) return;
+      if (event.target.closest('.calc-form .settings-grid')) {
+        calculate(false);
+      }
+    });
+
+    var calcButton = root.querySelector('#dp-calc');
+    if (calcButton) {
+      calcButton.addEventListener('click', function () {
+        calculate(true);
+        showToast('Delivery add-on calculated with round-trip mileage.');
+      });
+    }
+
+    var resetButton = root.querySelector('#dp-reset');
+    if (resetButton) {
+      resetButton.addEventListener('click', function () {
+        resetAll();
+        showToast('Example restored.');
+      });
+    }
+
+    calculate(false);
+  })();
+</script>

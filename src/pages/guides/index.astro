@@ -1,0 +1,110 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProKitCTA from '../../components/ProKitCTA.astro';
+import { getPublishedGuides, guidePath, formatGuideDate } from '../../lib/guides';
+import { absoluteUrl, withBase } from '../../lib/site';
+
+const guides = await getPublishedGuides();
+const pageUrl = absoluteUrl('/guides/');
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: 'BakeMargin Baking Business Guides',
+    url: pageUrl,
+    description:
+      'Practical, original guides on cake pricing, pan conversion and protecting margin for home bakers.',
+    isPartOf: {
+      '@type': 'WebSite',
+      name: 'BakeMargin',
+      url: absoluteUrl('/'),
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      {
+        '@type': 'ListItem',
+        position: 1,
+        name: 'Home',
+        item: absoluteUrl('/'),
+      },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: 'Guides',
+        item: pageUrl,
+      },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title="Baking Business Guides for Home Bakers — Pricing & Pan Scaling | BakeMargin"
+  description="Original, practical guides for home bakers: custom cake pricing formulas, pan conversion and batter scaling, with real data tables and free tools to put each method to work."
+  jsonLd={jsonLd}
+>
+  <section class="page-hero">
+    <div class="container">
+      <div class="page-hero__inner">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href={withBase('/')}>Home</a>
+          <span class="breadcrumb__sep" aria-hidden="true">/</span>
+          <span aria-current="page">Guides</span>
+        </nav>
+        <span class="eyebrow eyebrow--sage">Baking business guides</span>
+        <h1>Practical guides for pricing, scaling and protecting your margin.</h1>
+        <p>
+          No fluff and no recycled textbook advice. Each guide walks through a
+          real problem home bakers face — with worked numbers, copyable steps, a
+          data table and a free tool so you can apply it to your next order.
+        </p>
+        <div class="page-hero__meta">
+          <span class="meta-pill">Pricing</span>
+          <span class="meta-pill">Pan scaling</span>
+          <span class="meta-pill meta-pill--warm">{guides.length} field {guides.length === 1 ? 'guide' : 'guides'}</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      {guides.length > 0 ? (
+        <div class="guide-grid">
+          {guides.map((guide) => (
+            <a class="guide-card" href={withBase(guidePath(guide))}>
+              <div class="guide-meta">
+                <span>{guide.data.category}</span>
+                <span>{formatGuideDate(guide.data.publishDate)}</span>
+                <span>{guide.data.readingTime}</span>
+              </div>
+              <h3>{guide.data.title}</h3>
+              <p>{guide.data.description}</p>
+              <span class="link-arrow">Read the guide →</span>
+            </a>
+          ))}
+        </div>
+      ) : (
+        <div class="callout">
+          <span class="callout__title">Guides are on the way</span>
+          <p>
+            The first field guides are being prepared. In the meantime, try the
+            <a href={withBase('/tools/cake-cost-calculator/')}>cake cost calculator</a>
+            or explore the <a href={withBase('/pro-kit/')}>Pro Cost &amp; Quote Kit</a>.
+          </p>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <ProKitCTA
+    ctaId="guides_index_pro_kit"
+    eyebrow="Put the guides to work"
+    title="A complete costing workflow, ready for your next order."
+    description="The BakeMargin Pro Cost & Quote Kit turns the formulas in these guides into a reusable offline workbook for ingredients, scaling, quotes, deposits and monthly profit."
+  />
+</BaseLayout>

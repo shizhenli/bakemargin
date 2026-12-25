@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { withBase } from '../lib/site';
+---
+
+<BaseLayout
+  title="Page Not Found | BakeMargin"
+  description="This page could not be found. Head back to the BakeMargin home page or open the free cake cost calculator."
+  noindex
+  noCanonical
+>
+  <section class="not-found">
+    <div class="container">
+      <div class="not-found__inner">
+        <p class="not-found__code" aria-hidden="true">404</p>
+        <h1>This page didn’t make it out of the oven.</h1>
+        <p>
+          The link may be old, the page may have moved, or a recipe went missing
+          somewhere between the mixer and the browser. Let’s get you back to
+          something useful.
+        </p>
+        <div class="not-found__actions">
+          <a class="btn btn--primary btn--lg" href={withBase('/')}>Back to home</a>
+          <a class="btn btn--ghost btn--lg" href={withBase('/tools/cake-cost-calculator/')}>
+            Try the free calculator
+          </a>
+        </div>
+        <div class="not-found__links">
+          <a href={withBase('/tools/cake-cost-calculator/')}>Cake Cost Calculator</a>
+          <a href={withBase('/tools/recipe-scaler/')}>Pan &amp; Recipe Scaler</a>
+          <a href={withBase('/tools/wedding-cake-servings-quote/')}>Wedding Cake Quote</a>
+          <a href={withBase('/tools/delivery-packaging-cost/')}>Delivery Cost</a>
+          <a href={withBase('/guides/')}>Guides</a>
+          <a href={withBase('/pro-kit/')}>Pro Kit</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
