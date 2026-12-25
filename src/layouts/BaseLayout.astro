@@ -52,6 +52,7 @@ const fontHref =
     }
     <meta name="theme-color" content="#FAF7F2" />
     <meta name="generator" content={Astro.generator} />
+    {siteConfig.gscVerification ? <meta name="google-site-verification" content={siteConfig.gscVerification} /> : null}
 
     <link rel="icon" type="image/png" href={withBase('/images/bakemargin-logo.png')} />
     <link rel="apple-touch-icon" href={withBase('/images/bakemargin-logo.png')} />
