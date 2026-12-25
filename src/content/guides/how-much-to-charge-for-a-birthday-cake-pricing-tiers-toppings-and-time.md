@@ -2,9 +2,9 @@
 title: "How Much to Charge for a Birthday Cake: Pricing Tiers, Toppings, and Time"
 seoTitle: "How Much to Charge for a Birthday Cake: Pricing Tiers"
 description: "Deciding how much to charge for a birthday cake gets simple once you stop benchmarking against grocery store aisles and price the exact order in front of..."
-keyword: "072344 bakemargin how much to charge for a birthday cake pricing ti"
-publishDate: 2026-12-26
-updatedDate: 2026-12-26
+keyword: "how much to charge for a birthday cake"
+publishDate: 2026-12-25
+updatedDate: 2026-12-25
 draft: false
 category: "Guide"
 readingTime: "3 min read"
@@ -21,7 +21,7 @@ faqs:
 Deciding how much to charge for a birthday cake gets simple once you stop benchmarking against grocery store aisles and price the exact order in front of you. Supermarket sheet cakes rely on bulk industrial mixes, automated frosting lines, and massive volume. A custom birthday cake baked in a home or studio kitchen uses real butter, hand-piped detail, tall boxes, and hours of bench work. Breaking each quote into ingredients, packaging, labor, and overhead lets you quote confidently and protect your margin.
 
 <figure class="guide-figure">
-  <img src="/images/guides/how-much-to-charge-for-a-birthday-cake-pricing-tiers-toppings-and-time-chart.svg" alt="How Much to Charge for a Birthday Cake: Pricing Tiers, Toppings, and Time: 072344 bakemargin how much to charge for a birthday cake pricing ti benchmark infographic" loading="lazy" width="1200" height="640" />
+  <img src="/images/guides/how-much-to-charge-for-a-birthday-cake-pricing-tiers-toppings-and-time-chart.svg" alt="How Much to Charge for a Birthday Cake: Pricing Tiers, Toppings, and Time — home bakery pricing infographic" loading="lazy" width="1200" height="640" />
   <figcaption>How Much to Charge for a Birthday Cake: Pricing Tiers, Toppings, and Time</figcaption>
 </figure>
 
